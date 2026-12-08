@@ -1,13 +1,22 @@
-# État — envois personnalisés depuis Notion par Gmail (8 décembre 2026)
+# État — envois personnalisés depuis Notion par Gmail, toutes initiatives (8 décembre 2026)
 
 Aucun code du site, aucun secret dans le dépôt, aucun envoi automatique.
 
 ## Ce qui existe
 
-Sous la page projet « Boussole Numérique Culture » :
+Mécanique commune à toutes les initiatives (les bases restent rangées sous la page projet Boussole) :
 
-- [Modèles d’email Boussole](https://app.notion.com/p/430511682fc381d4978cf63623d21304) : `Objet`, `Corps` (texte brut), `Expéditeur`, `Type`. Deux modèles : save the date et invitation à s’inscrire (ateliers des 11 et 14 janvier 2027).
-- [Envois Boussole](https://app.notion.com/p/430511682fc38165a3b9e2288c46946f) : une ligne par personne et par message. `Contact` (relation Mesh Contacts), `Modèle`, `Mot personnel`, `Statut`, `Envoyé le` ; `Prénom` et `Email` remplacent au besoin les valeurs du contact.
+- [Modèles d’email](https://app.notion.com/p/430511682fc381d4978cf63623d21304) : `Initiative`, `Type`, `Objet`, `Corps` (texte brut), `Expéditeur`. Deux modèles Boussole : save the date et invitation à s’inscrire (ateliers des 11 et 14 janvier 2027).
+- [Envois Gmail](https://app.notion.com/p/430511682fc38165a3b9e2288c46946f) : une ligne par personne et par message. `Contact` (relation Mesh Contacts), `Modèle`, `Mot personnel`, `Statut`, `Envoyé le` ; `Initiative` vient du modèle ; `Prénom` et `Email` remplacent au besoin les valeurs du contact.
+- [Initiatives](https://app.notion.com/p/41a511682fc381599406e7e03810820c) : référentiel qui différencie les envois ; chaque initiative liste ses modèles.
+
+| Nature | Où | État |
+|---|---|---|
+| Ponctuel, relu et envoyé à la main | Modèles d’email + Envois Gmail | en place |
+| Newsletter et envois groupés | Campagnes email MW (Plunk), relation `Initiative` existante | inchangé |
+| Transactionnel automatique | aucun moteur | à concevoir |
+
+Nouvel usage : créer un modèle, choisir son `Initiative` et son `Expéditeur`, puis une ligne d’envoi par personne.
 
 ## Fonctionnement
 
@@ -25,4 +34,4 @@ Les rollups (`Prénom contact`, `Email contact`, `Objet modèle`, `Corps modèle
 ## Autres types d’envois (non traités)
 
 - Newsletter : le circuit existant (inscription `/nouvelles`, consentement, Plunk) reste inchangé. Une inscription à un atelier ou un envoi personnel ne vaut pas abonnement.
-- Transactionnel (confirmation d’inscription, rappels) : lot suivant. L’inscription actuelle n’envoie aucun email.
+- Transactionnel automatique (confirmation d’inscription, rappels) : lot suivant. L’inscription actuelle n’envoie aucun email.
