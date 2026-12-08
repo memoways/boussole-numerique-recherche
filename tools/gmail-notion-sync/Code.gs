@@ -1,6 +1,6 @@
 /**
- * Marks rows of the Notion database "Envois Boussole" as sent once the matching
- * message appears in the Gmail "Sent" folder of the account running this script.
+ * Marks rows of the Notion database "Envois Gmail" (all initiatives) as sent once
+ * the matching message appears in the "Sent" folder of the account running this script.
  *
  * A row matches when a sent message has the same recipient and the exact subject
  * of the row's template, and was sent after the row was created.
