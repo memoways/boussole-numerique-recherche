@@ -11,7 +11,7 @@ Sous la page projet « Boussole Numérique Culture » :
 
 ## Fonctionnement
 
-La formule `Gmail` remplace `«prénom»` et `«mot»` dans le corps du modèle et fabrique un lien de rédaction Gmail prérempli. Le message se relit, se modifie et s’envoie à la main dans Gmail. `Statut` et `Envoyé le` se remplissent à la main.
+La formule `Gmail` remplace `«prénom»` et `«mot»` dans le corps du modèle et fabrique un lien de rédaction Gmail prérempli. Le message se relit, se modifie et s’envoie à la main dans Gmail. `Statut` et `Envoyé le` se remplissent à la main. Si `Mot personnel` est vide, la formule retire aussi la ligne `«mot»` et sa ligne blanche.
 
 Les rollups (`Prénom contact`, `Email contact`, `Objet modèle`, `Corps modèle`, `Expéditeur modèle`) alimentent la formule : l’API Notion refuse de lire les propriétés d’une page liée directement dans une formule.
 
@@ -20,7 +20,7 @@ Les rollups (`Prénom contact`, `Email contact`, `Objet modèle`, `Corps modèle
 - Texte brut ; la signature dépend des réglages Gmail.
 - Le texte passe dans l’adresse du lien : garder les modèles sous environ 1200 caractères.
 - Modifier un modèle change tous les liens pas encore ouverts.
-- Le résultat de la formule n’est pas lisible par l’API : le clic sur la ligne « TEST » reste à faire par Ulrich.
+- Le résultat de la formule n’est pas lisible par l’API. Ulrich a vérifié le lien de la ligne « TEST » le 8 décembre (objet, accents, retours à la ligne, caractères spéciaux). Le texte d’essai a ensuite été retiré et la formule ajustée pour le mot vide : ce second rendu n’est pas encore vérifié.
 
 ## Autres types d’envois (non traités)
 
