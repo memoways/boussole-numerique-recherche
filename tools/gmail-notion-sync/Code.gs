@@ -12,13 +12,23 @@ var NOTION_VERSION = '2025-09-03';
 
 function syncSentEmails() {
   var updated = 0;
-  fetchPendingRows_().forEach(function (row) {
+  var rows = fetchPendingRows_();
+  console.log('Pending rows: ' + rows.length);
+  rows.forEach(function (row) {
     var recipient = recipientOf_(row);
     var subject = textOf_(row.properties['Objet modèle']);
-    if (!recipient || !subject) return;
+    // Log why a row is skipped, without writing names or addresses in the log.
+    if (!recipient || !subject) {
+      console.log('Row ' + row.id + ' skipped, missing: ' +
+        (recipient ? '' : 'recipient ') + (subject ? '' : 'subject'));
+      return;
+    }
 
     var sentAt = findSentDate_(recipient, subject, new Date(row.created_time));
-    if (!sentAt) return;
+    if (!sentAt) {
+      console.log('Row ' + row.id + ': no matching sent message');
+      return;
+    }
 
     notion_('patch', '/pages/' + row.id, {
       properties: {
