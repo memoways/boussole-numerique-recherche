@@ -4,6 +4,8 @@ Ce journal consolide les modifications **effectivement livrées** dans le dépô
 
 ## [Unreleased]
 
+- Envois Gmail : une automatisation Notion recopie l’adresse du contact dans `Email`, sans donner au script l’accès à la base des contacts.
+
 - Suivi des envois Gmail installé et vérifié en réel (fiche « TEST » marquée avec l’heure d’envoi) ; le journal du script indique désormais pourquoi une fiche est ignorée.
 
 - Envois Gmail depuis Notion : les deux bases communes et leur mode d’emploi sont centralisés dans la page Marketing & communication ; la page projet Boussole n’en montre que des vues filtrées.

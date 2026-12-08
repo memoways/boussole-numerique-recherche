@@ -28,7 +28,7 @@ La formule `Gmail` remplace `«prénom»` et `«mot»` dans le corps du modèle 
 
 Essai réel du 8 décembre : message envoyé à 17:30 à soi-même, fiche « TEST » passée à « Envoyé » vers 17:45 avec l’heure d’envoi, sans saisie manuelle. Les exécutions de 17:33 et 17:34 n’avaient rien marqué ; la cause de ce délai n’est pas établie.
 
-Cet essai utilise le champ `Email` de la fiche. Le cas d’une fiche qui reprend l’adresse du contact n’est pas vérifié : l’intégration est connectée à « Envois Gmail » et « Modèles d’email », pas à la base des contacts. Si `Mot personnel` est vide, la formule retire aussi la ligne `«mot»` et sa ligne blanche.
+L’intégration reste connectée à « Envois Gmail » et « Modèles d’email » seulement : elle n’a pas accès à la base des contacts (choix du 8 décembre). Une automatisation Notion de « Envois Gmail », « Ajout email », recopie l’adresse : quand `Contact` est modifié, `Email` reçoit `Page de déclenchement.Email contact.first()` (propriétés choisies dans l’éditeur de formule, pas tapées). Vérifié sur une ligne neuve : `Email` a reçu l’adresse principale du contact. Changer de contact écrase une adresse corrigée à la main. Si `Mot personnel` est vide, la formule retire aussi la ligne `«mot»` et sa ligne blanche.
 
 Les rollups (`Prénom contact`, `Email contact`, `Objet modèle`, `Corps modèle`, `Expéditeur modèle`) alimentent la formule : l’API Notion refuse de lire les propriétés d’une page liée directement dans une formule.
 
