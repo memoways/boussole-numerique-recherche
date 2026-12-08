@@ -4,6 +4,7 @@ Ce dossier réunit les documents nécessaires au développement, à l’exploita
 
 | Document | Contenu | Quand le consulter |
 |---|---|---|
+| [État — envois Gmail depuis Notion — 8 décembre 2026](./ETAT_ENVOIS_GMAIL_NOTION_2026-12-08.md) | Modèles, lignes d’envoi, lien Gmail prérempli, limites et suites. | Avant tout envoi logistique ou toute évolution des emails ateliers. |
 | [Plan de refonte visuelle « spectre » — 17 novembre 2026](./PLAN_REFONTE_VISUELLE_SPECTRE_2026-11-17.md) | Critique Impeccable (24/40), décisions d’Ulrich (couleurs Memoways, spectre arc-en-ciel, blocs bruts, grotesque libre), sept lots et prompt du lot 0. | Avant tout lot de refonte visuelle ou toute modification de palette, police ou layout. |
 | [État — Refonte visuelle, lot 1 bis (directions écartées) — 17 novembre 2026](./ETAT_REFONTE_VISUELLE_LOT1BIS_2026-11-17.md) | Histoire A et décisions d'Ulrich (noms des chemins, nord à la fin), trois esquisses écartées, matériel, teintes mesurées ; suite dans Notion. | Avant de reprendre le concept ou la direction visuelle. |
 | [Histoires et esquisses — lot 1 bis](./refonte-visuelle-lot1bis/HISTOIRES_2026-11-17.md) | Grammaire G1–G8, trois histoires, esquisses HTML, captures et générateur. Pièces de travail. | Pour partir des pistes déjà explorées. |

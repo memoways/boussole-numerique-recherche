@@ -1,5 +1,9 @@
 # STORY.md — Boussole Numérique Culture
 
+## 8 décembre 2026 — Écrire à chacun, depuis sa propre adresse
+
+Pour les ateliers de janvier, Ulrich veut piloter les messages dans Notion et les faire partir de son Gmail, avec un mot pour chaque personne, sans passer par Plunk. Un modèle commun et une ligne par destinataire ouvrent un message prérempli qu’il relit avant d’envoyer. Voir [`docs/ETAT_ENVOIS_GMAIL_NOTION_2026-12-08.md`](docs/ETAT_ENVOIS_GMAIL_NOTION_2026-12-08.md).
+
 ## 17 novembre 2026 — L'histoire d'abord, le concept dans Notion
 
 Avant de redessiner, Ulrich a raconté l'expérience : on répond à des questions en conversation, chaque dimension est un chemin et tous comptent, Memoways fournit la boussole qui garde le cap, et l'on arrive à une carte personnelle (radar et enjeux) puis à un chemin proposé. Trois histoires ont été écrites sur cette base ; il a retenu « Le panneau au départ », fixé les noms des cinq chemins (dont « Partage & collaboration ») et décidé que le nord, ce qui compte pour la personne, se pose à la fin. Trois directions visuelles dessinées sur cette histoire ne l'ont pas convaincu : « ce n'est toujours pas ça ». Il reprend le concept lui-même dans Notion, où toutes les pistes, prototypes et captures sont rassemblés. Le site visible n'a pas changé. Voir [`docs/ETAT_REFONTE_VISUELLE_LOT1BIS_2026-11-17.md`](docs/ETAT_REFONTE_VISUELLE_LOT1BIS_2026-11-17.md).
