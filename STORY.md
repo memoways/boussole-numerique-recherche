@@ -2,7 +2,7 @@
 
 ## 8 décembre 2026 — Écrire à chacun, depuis sa propre adresse
 
-Pour les ateliers de janvier, Ulrich veut piloter les messages dans Notion et les faire partir de son Gmail, avec un mot pour chaque personne, sans passer par Plunk. Un modèle commun et une ligne par destinataire ouvrent un message prérempli qu’il relit avant d’envoyer. La même mécanique doit servir Memoways et Gamiways : chaque modèle porte son initiative. Les bases et le mode d’emploi vivent à un seul endroit, la page Marketing & communication ; chaque projet n’en voit que sa vue filtrée. Les fiches doivent suivre l’envoi sans saisie : un petit script dans son compte Google s’en charge, une fois installé. Voir [`docs/ETAT_ENVOIS_GMAIL_NOTION_2026-12-08.md`](docs/ETAT_ENVOIS_GMAIL_NOTION_2026-12-08.md).
+Pour les ateliers de janvier, Ulrich veut piloter les messages dans Notion et les faire partir de son Gmail, avec un mot pour chaque personne, sans passer par Plunk. Un modèle commun et une ligne par destinataire ouvrent un message prérempli qu’il relit avant d’envoyer. La même mécanique doit servir Memoways et Gamiways : chaque modèle porte son initiative. Les bases et le mode d’emploi vivent à un seul endroit, la page Marketing & communication ; chaque projet n’en voit que sa vue filtrée. Les fiches doivent suivre l’envoi sans saisie : un petit script dans son compte Google s’en charge, installé et vérifié le 8 décembre. Voir [`docs/ETAT_ENVOIS_GMAIL_NOTION_2026-12-08.md`](docs/ETAT_ENVOIS_GMAIL_NOTION_2026-12-08.md).
 
 ## 17 novembre 2026 — L'histoire d'abord, le concept dans Notion
 

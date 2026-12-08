@@ -26,4 +26,6 @@ Dans Apps Script, onglet Déclencheurs, supprimer le déclencheur `syncSentEmail
 
 ## Dépannage
 
-L’onglet Exécutions affiche `Rows marked as sent: N` ou l’erreur renvoyée par Notion.
+L’onglet Exécutions affiche `Pending rows: N`, la raison de chaque fiche ignorée (`missing: recipient`, `missing: subject`, `no matching sent message`), puis `Rows marked as sent: N`, ou l’erreur renvoyée par Notion. La mise à jour peut prendre plus de 5 minutes (environ 15 lors du premier essai réel).
+
+Après une modification de `Code.gs`, recoller le fichier dans le projet Apps Script ; le déclencheur reste en place.

@@ -24,7 +24,11 @@ Nouvel usage : créer un modèle, choisir son `Initiative` et son `Expéditeur`,
 
 ## Fonctionnement
 
-La formule `Gmail` remplace `«prénom»` et `«mot»` dans le corps du modèle et fabrique un lien de rédaction Gmail prérempli. Le message se relit, se modifie et s’envoie à la main dans Gmail. `Statut` et `Envoyé le` se remplissent à la main tant que le script de [`tools/gmail-notion-sync/`](../tools/gmail-notion-sync/README.md) n’est pas installé ; installé, il les met à jour dans les 5 minutes après l’envoi (testé avec Gmail et Notion simulés seulement, essai réel à faire). Si `Mot personnel` est vide, la formule retire aussi la ligne `«mot»` et sa ligne blanche.
+La formule `Gmail` remplace `«prénom»` et `«mot»` dans le corps du modèle et fabrique un lien de rédaction Gmail prérempli. Le message se relit, se modifie et s’envoie à la main dans Gmail. Le script de [`tools/gmail-notion-sync/`](../tools/gmail-notion-sync/README.md), installé le 8 décembre dans le compte ulrich.fischer@memoways.com (« Envois Gmail depuis Notion »), met `Statut` et `Envoyé le` à jour.
+
+Essai réel du 8 décembre : message envoyé à 17:30 à soi-même, fiche « TEST » passée à « Envoyé » vers 17:45 avec l’heure d’envoi, sans saisie manuelle. Les exécutions de 17:33 et 17:34 n’avaient rien marqué ; la cause de ce délai n’est pas établie.
+
+Cet essai utilise le champ `Email` de la fiche. Le cas d’une fiche qui reprend l’adresse du contact n’est pas vérifié : l’intégration est connectée à « Envois Gmail » et « Modèles d’email », pas à la base des contacts. Si `Mot personnel` est vide, la formule retire aussi la ligne `«mot»` et sa ligne blanche.
 
 Les rollups (`Prénom contact`, `Email contact`, `Objet modèle`, `Corps modèle`, `Expéditeur modèle`) alimentent la formule : l’API Notion refuse de lire les propriétés d’une page liée directement dans une formule.
 
