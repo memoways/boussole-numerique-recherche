@@ -4,7 +4,11 @@ Aucun code du site, aucun secret dans le dépôt, aucun envoi automatique.
 
 ## Ce qui existe
 
-Mécanique commune à toutes les initiatives (les bases restent rangées sous la page projet Boussole) :
+Mécanique commune à toutes les initiatives. Les deux bases et le mode d’emploi (section « Emails personnels ») sont centralisés dans la page [Marketing & communication](https://app.notion.com/p/2dc511682fc380aa90e9d0345c47606b). Une page projet n’en montre que des vues liées filtrées, jamais une copie. Première page équipée : Boussole Numérique Culture, colonne « Communication ».
+
+- Vue « Modèles Boussole » : filtre sur la relation `Initiative`.
+- Vue « Envois Boussole » : filtre sur la formule `Nom initiative` (un filtre sur le rollup `Initiative` est ignoré par le connecteur) contient « Boussole Numérique Culture », ou est vide pour garder visible une ligne sans modèle. Renommer l’initiative oblige à corriger ce filtre.
+
 
 - [Modèles d’email](https://app.notion.com/p/430511682fc381d4978cf63623d21304) : `Initiative`, `Type`, `Objet`, `Corps` (texte brut), `Expéditeur`. Deux modèles Boussole : save the date et invitation à s’inscrire (ateliers des 11 et 14 janvier 2027).
 - [Envois Gmail](https://app.notion.com/p/430511682fc38165a3b9e2288c46946f) : une ligne par personne et par message. `Contact` (relation Mesh Contacts), `Modèle`, `Mot personnel`, `Statut`, `Envoyé le` ; `Initiative` vient du modèle ; `Prénom` et `Email` remplacent au besoin les valeurs du contact.

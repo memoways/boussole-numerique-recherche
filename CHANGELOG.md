@@ -4,6 +4,8 @@ Ce journal consolide les modifications **effectivement livrées** dans le dépô
 
 ## [Unreleased]
 
+- Envois Gmail depuis Notion : les deux bases communes et leur mode d’emploi sont centralisés dans la page Marketing & communication ; la page projet Boussole n’en montre que des vues filtrées.
+
 - Envois Gmail depuis Notion rendus génériques : bases « Modèles d’email » et « Envois Gmail », différenciées par la base Initiatives.
 
 - Envois Gmail depuis Notion : script Google Apps Script (`tools/gmail-notion-sync/`) qui passe la fiche à « Envoyé » avec la date d’envoi. Installation à faire ; testé avec services simulés.
