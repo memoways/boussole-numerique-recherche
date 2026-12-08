@@ -4,6 +4,8 @@ Ce journal consolide les modifications **effectivement livrées** dans le dépô
 
 ## [Unreleased]
 
+- Envois personnalisés pour les ateliers (8 décembre 2026) : bases Notion « Modèles d’email Boussole » et « Envois Boussole », lien de rédaction Gmail prérempli par personne, envoi manuel. Aucun code du site modifié. Détail : `docs/ETAT_ENVOIS_GMAIL_NOTION_2026-12-08.md`.
+
 - Démo playback `/experience/demo` — **restitution : retours d'Ulrich du 25 novembre 2026**, appliqués aux trois parcours :
   - La phrase « Ce qu'on peut évaluer, on peut l'améliorer. » quitte les trois lettres (trois paragraphes) ; elle reste sur la page Projet du site.
   - **Radar explicatif** : le survol d'une dimension (par secteur, tout le radar compte), le focus ou le toucher d'une des cinq pastilles affiche à droite du radar (sous lui sur mobile) le détail de la dimension : pourquoi ce niveau (`restitution.detail`), ce que la Boussole a relevé dans le parcours (les niveaux `curseurs` avec les mots dits et l'échange), et les critères (`restitution.criteres` : ce que la Boussole regarde, puis l'échelle des quatre niveaux appliquée à la dimension, le niveau du parcours marqué). Le point et le libellé de la dimension affichée se détachent sur le radar.
