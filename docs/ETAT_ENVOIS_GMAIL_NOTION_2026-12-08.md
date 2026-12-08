@@ -1,6 +1,6 @@
 # État — envois personnalisés depuis Notion par Gmail (8 décembre 2026)
 
-Mise en place dans Notion uniquement : aucun code du site, aucun secret, aucun envoi automatique.
+Aucun code du site, aucun secret dans le dépôt, aucun envoi automatique.
 
 ## Ce qui existe
 
@@ -11,7 +11,7 @@ Sous la page projet « Boussole Numérique Culture » :
 
 ## Fonctionnement
 
-La formule `Gmail` remplace `«prénom»` et `«mot»` dans le corps du modèle et fabrique un lien de rédaction Gmail prérempli. Le message se relit, se modifie et s’envoie à la main dans Gmail. `Statut` et `Envoyé le` se remplissent à la main. Si `Mot personnel` est vide, la formule retire aussi la ligne `«mot»` et sa ligne blanche.
+La formule `Gmail` remplace `«prénom»` et `«mot»` dans le corps du modèle et fabrique un lien de rédaction Gmail prérempli. Le message se relit, se modifie et s’envoie à la main dans Gmail. `Statut` et `Envoyé le` se remplissent à la main tant que le script de [`tools/gmail-notion-sync/`](../tools/gmail-notion-sync/README.md) n’est pas installé ; installé, il les met à jour dans les 5 minutes après l’envoi (testé avec Gmail et Notion simulés seulement, essai réel à faire). Si `Mot personnel` est vide, la formule retire aussi la ligne `«mot»` et sa ligne blanche.
 
 Les rollups (`Prénom contact`, `Email contact`, `Objet modèle`, `Corps modèle`, `Expéditeur modèle`) alimentent la formule : l’API Notion refuse de lire les propriétés d’une page liée directement dans une formule.
 
