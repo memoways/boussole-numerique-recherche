@@ -4,6 +4,8 @@ Ce journal consolide les modifications **effectivement livrées** dans le dépô
 
 ## [Unreleased]
 
+- Confirmation d’inscription aux ateliers : état vérifié et plan proposé ([document](docs/PLAN_CONFIRMATION_INSCRIPTION_ATELIERS_2026-12-08.md)). Documentation seule, aucun envoi.
+
 - Envois Gmail : une automatisation Notion recopie l’adresse du contact dans `Email`, sans donner au script l’accès à la base des contacts.
 
 - Suivi des envois Gmail installé et vérifié en réel (fiche « TEST » marquée avec l’heure d’envoi) ; le journal du script indique désormais pourquoi une fiche est ignorée.
