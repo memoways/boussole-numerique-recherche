@@ -4,6 +4,8 @@ Ce journal consolide les modifications **effectivement livrées** dans le dépô
 
 ## [Unreleased]
 
+- Envois Gmail depuis Notion : script Google Apps Script (`tools/gmail-notion-sync/`) qui passe la fiche à « Envoyé » avec la date d’envoi. Installation à faire ; testé avec services simulés.
+
 - Envois Gmail depuis Notion : le texte d’essai quitte la ligne « TEST » ; un « mot personnel » vide ne laisse plus de ligne blanche.
 
 - Envois personnalisés pour les ateliers (8 décembre 2026) : bases Notion « Modèles d’email Boussole » et « Envois Boussole », lien de rédaction Gmail prérempli par personne, envoi manuel. Aucun code du site modifié. Détail : `docs/ETAT_ENVOIS_GMAIL_NOTION_2026-12-08.md`.
