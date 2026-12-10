@@ -32,7 +32,7 @@ Essai avec l’accord d’Ulrich : une inscription « Ulrich TEST » à l’atel
 - Route publique `GET /api/ateliers/:id/calendrier.ics` : champs publics de l’atelier, horaires en UTC, aucune donnée d’inscrit.
 - Script : mail HTML avec version texte, lien Google Agenda et lien `.ics` sous le texte du modèle Notion.
 - Vérifié par tests (été, hiver, journée entière, échappement) et par un aperçu, sans envoi.
-- API déployée et fichier `.ics` vérifié en ligne. Reste à mettre à jour le script à la main.
+- API déployée et fichier `.ics` vérifié en ligne. Script mis à jour à la main par Ulrich ; boutons pas encore vus dans un vrai mail.
 
 ## Limites
 
