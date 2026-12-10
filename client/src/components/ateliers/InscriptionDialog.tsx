@@ -1,6 +1,6 @@
 /**
  * Inscription à un atelier : formulaire en dialog, enregistré dans la base Notion « Inscriptions ateliers Boussole »
- * par l’API. La confirmation par e-mail part ensuite du script Google (`tools/gmail-notion-sync/Confirmations.gs`), sans délai promis.
+ * par l’API. La confirmation par e-mail part ensuite du script Google (`tools/boussole-confirmation-inscription/`), sans délai promis.
  */
 import { useState, type FormEvent } from "react";
 import { Check, CircleAlert, Loader2, Send } from "lucide-react";

@@ -4,7 +4,7 @@ Ce journal consolide les modifications **effectivement livrées** dans le dépô
 
 ## [Unreleased]
 
-- Confirmation d’inscription aux ateliers : le script Google envoie un message depuis Gmail à chaque nouvelle inscription, et le site l’annonce ([état](docs/ETAT_CONFIRMATION_INSCRIPTION_ATELIERS_2026-12-10.md)). Testé avec services simulés.
+- Confirmation d’inscription aux ateliers : un script Google dédié, séparé de l’envoi générique, envoie un message depuis Gmail à chaque nouvelle inscription, et le site l’annonce ([état](docs/ETAT_CONFIRMATION_INSCRIPTION_ATELIERS_2026-12-10.md)). Testé avec services simulés.
 
 - Envois Gmail sans mention Notion en service (10 décembre 2026) : bouton réglé sur la mise en file, script installé, essai réel reçu. Formule `Message final` corrigée dans le mode d’emploi.
 

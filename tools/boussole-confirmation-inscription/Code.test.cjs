@@ -32,7 +32,7 @@ function load({ rows = [], page = atelier(), template = TEMPLATE, failSend = fal
   const lock = { tryLock: () => true, releaseLock() {} };
   const context = {
     console: { log: (line) => logs.push(line) },
-    LockService: { getUserLock: () => lock, getScriptLock: () => lock },
+    LockService: { getScriptLock: () => lock },
     PropertiesService: { getScriptProperties: () => ({ getProperty: (k) => store[k] ?? null, setProperty: (k, v) => { store[k] = v; } }) },
     ScriptApp: {
       getProjectTriggers: () => [],
@@ -66,7 +66,7 @@ function load({ rows = [], page = atelier(), template = TEMPLATE, failSend = fal
     },
   };
   vm.createContext(context);
-  for (const file of ['Code.gs', 'Confirmations.gs']) vm.runInContext(fs.readFileSync(path.join(__dirname, file), 'utf8'), context);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, 'Code.gs'), 'utf8'), context);
   return { context, sent, patches, queries, triggers, store, logs };
 }
 

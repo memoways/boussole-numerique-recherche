@@ -2,7 +2,7 @@
 
 ## 10 décembre 2026 — Une trace pour chaque inscription
 
-S’inscrire à un atelier ne laissait rien dans la boîte de la personne : ni date, ni lieu. Ulrich a choisi le script Google déjà en place plutôt que Dreamlit ou Plunk, pour une confirmation qui part de son adresse et à laquelle on peut répondre. Le texte se modifie dans Notion ; les détails viennent de la fiche de l’atelier, si bien qu’un nouvel atelier ne demande aucun réglage. Voir [`docs/ETAT_CONFIRMATION_INSCRIPTION_ATELIERS_2026-12-10.md`](docs/ETAT_CONFIRMATION_INSCRIPTION_ATELIERS_2026-12-10.md).
+S’inscrire à un atelier ne laissait rien dans la boîte de la personne : ni date, ni lieu. Ulrich a choisi un script Google plutôt que Dreamlit ou Plunk, puis a voulu qu’il soit séparé de l’envoi générique : un script par usage, pour une confirmation qui part de son adresse et à laquelle on peut répondre. Le texte se modifie dans Notion ; les détails viennent de la fiche de l’atelier, si bien qu’un nouvel atelier ne demande aucun réglage. Voir [`docs/ETAT_CONFIRMATION_INSCRIPTION_ATELIERS_2026-12-10.md`](docs/ETAT_CONFIRMATION_INSCRIPTION_ATELIERS_2026-12-10.md).
 
 ## 10 décembre 2026 — Un message qui ressemble au sien
 

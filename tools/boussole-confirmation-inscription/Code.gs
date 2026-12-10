@@ -1,19 +1,16 @@
 /**
- * Sends one confirmation e-mail for each new workshop registration, from the account running this script.
- * Same Apps Script project as Code.gs: it reuses notion_, textOf_, problemWith_ and SENDER_NAME.
+ * Boussole Numérique Culture only: sends one confirmation e-mail for each new workshop registration,
+ * from the account running this script. One script for every Boussole workshop: title, date, place and
+ * practical information are read from the workshop's Notion page.
  *
- * A new workshop needs nothing here: title, date, place and practical information are read from its
- * Notion page. Another initiative needs its own template and one more entry below, with databases
- * that use the same property names.
+ * Runs in its own Apps Script project, apart from the generic sender (tools/gmail-notion-sync).
+ * The Notion token lives in Script Properties (NOTION_TOKEN), never in this file.
  */
-var CONFIRMATIONS = [
-  {
-    // Boussole: "Inscriptions ateliers Boussole", "Ateliers Boussole", template in "Modèles d’email".
-    inscriptionsDataSourceId: '793208d0-7dc2-4946-b5e4-5b0a98bf8b59',
-    ateliersDataSourceId: '070a5d73-0636-4c77-b3bc-8ba2ac05cd6c',
-    templatePageId: '43251168-2fc3-81a2-aa82-eed16f7e6724',
-  },
-];
+var INSCRIPTIONS_DATA_SOURCE_ID = '793208d0-7dc2-4946-b5e4-5b0a98bf8b59';
+var ATELIERS_DATA_SOURCE_ID = '070a5d73-0636-4c77-b3bc-8ba2ac05cd6c';
+var TEMPLATE_PAGE_ID = '43251168-2fc3-81a2-aa82-eed16f7e6724';
+var NOTION_VERSION = '2025-09-03';
+var SENDER_NAME = 'Ulrich Fischer';
 
 var CONFIRMATION_SENDING = 'Envoi en cours';
 var CONFIRMATION_SENT = 'Envoyée';
@@ -34,11 +31,9 @@ function installConfirmations() {
   var since = properties.getProperty(CONFIRMATION_SINCE_KEY) ||
     new Date(Math.floor(Date.now() / 60000) * 60000).toISOString(); // Notion rounds creation times to the minute.
 
-  CONFIRMATIONS.forEach(function (config) {
-    pendingRegistrations_(config, since);
-    notion_('post', '/data_sources/' + config.ateliersDataSourceId + '/query', { page_size: 1 });
-    readTemplate_(config);
-  });
+  pendingRegistrations_(since);
+  notion_('post', '/data_sources/' + ATELIERS_DATA_SOURCE_ID + '/query', { page_size: 1 });
+  readTemplate_();
   properties.setProperty(CONFIRMATION_SINCE_KEY, since);
 
   ScriptApp.getProjectTriggers().forEach(function (trigger) {
@@ -49,14 +44,12 @@ function installConfirmations() {
 }
 
 function sendRegistrationConfirmations() {
-  // A lock of its own, so that these runs never make sendQueuedEmails skip its turn.
-  var lock = LockService.getUserLock();
+  var lock = LockService.getScriptLock();
   if (!lock.tryLock(0)) return;
   try {
     var since = PropertiesService.getScriptProperties().getProperty(CONFIRMATION_SINCE_KEY);
     if (!since) return;
-    var failed = 0;
-    CONFIRMATIONS.forEach(function (config) { failed += confirmRegistrations_(config, since); });
+    var failed = confirmRegistrations_(since);
     // Makes the run fail, so that Google reports it; the other rows have been handled.
     if (failed) throw new Error('Confirmations: ' + failed + ' row(s) failed, see the log');
   } finally {
@@ -64,11 +57,11 @@ function sendRegistrationConfirmations() {
   }
 }
 
-function confirmRegistrations_(config, since) {
-  var rows = pendingRegistrations_(config, since);
+function confirmRegistrations_(since) {
+  var rows = pendingRegistrations_(since);
   if (!rows.length) return 0;
 
-  var template = readTemplate_(config);
+  var template = readTemplate_();
   var ateliers = {};
   var sent = 0;
   var failed = 0;
@@ -110,7 +103,7 @@ function confirmOne_(row, atelier, template) {
 }
 
 /** Complete rows only: a row typed by hand waits until its consent box, workshop and address are set. */
-function pendingRegistrations_(config, since) {
+function pendingRegistrations_(since) {
   var filter = { and: [
     { property: 'Statut', select: { equals: 'Inscrit' } },
     { property: 'Consentement', checkbox: { equals: true } },
@@ -124,7 +117,7 @@ function pendingRegistrations_(config, since) {
   do {
     var body = { filter: filter, page_size: 100 };
     if (cursor) body.start_cursor = cursor;
-    var page = notion_('post', '/data_sources/' + config.inscriptionsDataSourceId + '/query', body);
+    var page = notion_('post', '/data_sources/' + INSCRIPTIONS_DATA_SOURCE_ID + '/query', body);
     rows = rows.concat(page.results);
     cursor = page.has_more ? page.next_cursor : null;
   } while (cursor);
@@ -132,8 +125,8 @@ function pendingRegistrations_(config, since) {
 }
 
 /** A broken template stops the run before any row is touched: the registrations stay pending. */
-function readTemplate_(config) {
-  var properties = notionGet_('/pages/' + config.templatePageId).properties;
+function readTemplate_() {
+  var properties = notionGet_('/pages/' + TEMPLATE_PAGE_ID).properties;
   var template = { subject: textOf_(properties['Objet']).trim(), body: textOf_(properties['Corps']).trim() };
   if (!template.subject || !template.body) throw new Error('Confirmation template without subject or body');
   var unknown = (template.subject + template.body).match(/«[^»\s]+»/g) || [];
@@ -219,15 +212,35 @@ function setConfirmation_(row, state, sentAt) {
   notion_('patch', '/pages/' + row.id, { properties: properties });
 }
 
-/** Reading a page takes no request body, unlike notion_. */
+/** One recipient only. */
+function problemWith_(recipient, subject, body) {
+  if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(recipient)) return 'invalid recipient';
+  return subject && body ? '' : 'missing subject or message';
+}
+
+/** Flattens an email, text or title property into a plain string. */
+function textOf_(property) {
+  if (!property) return '';
+  if (property.type === 'email') return property.email || '';
+  var parts = property.rich_text || property.title || [];
+  return parts.map(function (part) { return part.plain_text; }).join('');
+}
+
+function notion_(method, path, body) {
+  return notionFetch_(path, { method: method, contentType: 'application/json', payload: JSON.stringify(body) });
+}
+
 function notionGet_(path) {
+  return notionFetch_(path, { method: 'get' });
+}
+
+/** The error carries no response body: Notion messages can quote what a person typed. */
+function notionFetch_(path, options) {
   var token = PropertiesService.getScriptProperties().getProperty('NOTION_TOKEN');
   if (!token) throw new Error('Missing script property NOTION_TOKEN');
-  var response = UrlFetchApp.fetch('https://api.notion.com/v1' + path, {
-    method: 'get',
-    headers: { Authorization: 'Bearer ' + token, 'Notion-Version': NOTION_VERSION },
-    muteHttpExceptions: true,
-  });
+  options.headers = { Authorization: 'Bearer ' + token, 'Notion-Version': NOTION_VERSION };
+  options.muteHttpExceptions = true;
+  var response = UrlFetchApp.fetch('https://api.notion.com/v1' + path, options);
   var status = response.getResponseCode();
   if (status >= 300) throw new Error('Notion ' + status + ' on ' + path);
   return JSON.parse(response.getContentText());

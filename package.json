@@ -15,7 +15,7 @@
     "build:partner-api": "pnpm --filter @boussole/partner-feedback-api build",
     "test:demo-feedback": "pnpm --filter @boussole/partner-feedback-api test:demo-feedback",
     "test:ateliers": "pnpm --filter @boussole/partner-feedback-api test:ateliers",
-    "test:gmail": "node tools/gmail-notion-sync/Code.test.cjs && node tools/gmail-notion-sync/Confirmations.test.cjs",
+    "test:gmail": "node tools/gmail-notion-sync/Code.test.cjs && node tools/boussole-confirmation-inscription/Code.test.cjs",
     "preview": "vite preview --host 0.0.0.0",
     "check": "tsc --noEmit",
     "check:partner-api": "pnpm --filter @boussole/partner-feedback-api check",

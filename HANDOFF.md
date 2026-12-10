@@ -2,8 +2,8 @@
 
 > 10 décembre 2026. Détail : [`docs/ETAT_CONFIRMATION_INSCRIPTION_ATELIERS_2026-12-10.md`](./docs/ETAT_CONFIRMATION_INSCRIPTION_ATELIERS_2026-12-10.md).
 
-- **État** : script, tests, Notion et site prêts sur la branche `feat/confirmation-inscriptions-ateliers`. Pas en service, rien envoyé.
-- **Prochain pas** : connecter les deux bases à l’intégration « Envois Gmail », installer le script, essai réel avec l’accord d’Ulrich, puis fusion.
+- **État** : branche `feat/confirmation-inscriptions-ateliers`. Notion et site prêts, rien envoyé. Chez Google, une version réunie avec l’envoi générique est encore installée.
+- **Prochain pas** : dans cet ordre, supprimer le déclencheur `sendRegistrationConfirmations` de l’ancien projet, y remettre `Code.gs` seul, créer le projet dédié ([mode d’emploi](./tools/boussole-confirmation-inscription/README.md)), essai réel avec l’accord d’Ulrich, puis fusion.
 
 ---
 
