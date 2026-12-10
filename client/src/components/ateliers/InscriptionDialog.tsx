@@ -1,6 +1,6 @@
 /**
  * Inscription à un atelier : formulaire en dialog, enregistré dans la base Notion « Inscriptions ateliers Boussole »
- * par l’API. Le succès n’annonce aucun e-mail : la personne est invitée à noter la date elle-même.
+ * par l’API. La confirmation par e-mail part ensuite du script Google (`tools/gmail-notion-sync/Confirmations.gs`), sans délai promis.
  */
 import { useState, type FormEvent } from "react";
 import { Check, CircleAlert, Loader2, Send } from "lucide-react";
@@ -111,7 +111,7 @@ function InscriptionForm({ atelier, onClose, onChanged }: { atelier: Atelier; on
         <DialogHeader className="items-center text-center">
           <DialogTitle className="text-2xl">Inscription enregistrée</DialogTitle>
           <DialogDescription className="text-base leading-relaxed text-slate-700">
-            Votre place est notée pour « {atelier.titre} » : {formatAtelierDate(atelier)}. Aucun e-mail n’est envoyé automatiquement : pensez à garder cette date.
+            Votre place est notée pour « {atelier.titre} » : {formatAtelierDate(atelier)}. Un e-mail de confirmation va vous être envoyé ; s’il n’arrive pas, vérifiez vos courriers indésirables.
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
@@ -153,7 +153,8 @@ function InscriptionForm({ atelier, onClose, onChanged }: { atelier: Atelier; on
 
       <div>
         <Label htmlFor={FIELD_IDS.email} className="mb-1.5 text-sm font-semibold text-slate-900">Adresse e-mail</Label>
-        <Input id={FIELD_IDS.email} className={inputClass} type="email" inputMode="email" autoComplete="email" value={values.email} onChange={setValue("email")} maxLength={320} aria-required="true" aria-invalid={errors.email ? true : undefined} aria-describedby={describedBy("email")} />
+        <Input id={FIELD_IDS.email} className={inputClass} type="email" inputMode="email" autoComplete="email" value={values.email} onChange={setValue("email")} maxLength={320} aria-required="true" aria-invalid={errors.email ? true : undefined} aria-describedby={[describedBy("email"), "inscription-email-aide"].filter(Boolean).join(" ")} />
+        <p id="inscription-email-aide" className="mt-1 text-sm text-slate-600">La confirmation de votre inscription sera envoyée à cette adresse.</p>
         {fieldError("email")}
       </div>
 
