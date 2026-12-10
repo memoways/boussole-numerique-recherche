@@ -13,6 +13,12 @@ Un seul script pour tous les ateliers Boussole : rien à faire pour un nouvel at
 
 Une fiche est marquée avant le départ : elle ne reçoit jamais deux messages. `Erreur` : adresse non valide, atelier non publié ou sans date, refus de Gmail. Pour renvoyer, vider `Confirmation` (après avoir vérifié les messages envoyés si elle est restée sur `Envoi en cours`). Une fiche saisie à la main reçoit aussi la confirmation : cocher `Consentement` en dernier. Le prénom est omis s’il ressemble à une adresse web ou dépasse 40 caractères. Un repère inconnu dans le modèle bloque tout envoi sans toucher aux fiches.
 
+## Boutons agenda
+
+Sous le texte du modèle, le script ajoute « Google Agenda » (événement prérempli, heure de Genève) et « Apple / Outlook » (fichier `.ics` servi par l’API : `GET /api/ateliers/:id/calendrier.ics`). La version texte du mail donne les deux liens. Le lien `.ics` répond « introuvable » pour un atelier brouillon, annulé ou passé. Un agenda déjà rempli ne suit pas un changement de date.
+
+Pour mettre le script à jour : déployer l’API d’abord, vérifier le lien `.ics`, puis remplacer tout `Code.gs` dans le projet Apps Script et enregistrer. Le déclencheur et la propriété `NOTION_TOKEN` restent en place.
+
 ## Mise en service
 
 1. Connecter à l’intégration « Envois Gmail » les bases « Inscriptions ateliers Boussole » et « Ateliers Boussole » (pas les contacts). Le modèle est dans « Modèles d’email », déjà connectée.

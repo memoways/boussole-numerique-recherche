@@ -144,6 +144,8 @@ La migration de l’outbox versionnée, la base dédiée `dreamlit_boussole`, le
 
 Les messages personnels (ateliers Boussole, et désormais toute initiative) se préparent dans des bases Notion communes, centralisées dans la page Marketing & communication, et partent de Gmail : à la main, ou par un [script](tools/gmail-notion-sync/README.md) quand le bouton Notion met la fiche en file (en service, [état](docs/ETAT_ENVOIS_SANS_MENTION_2026-12-10.md)). Chaque inscription à un atelier reçoit une confirmation par e-mail, envoyée par un [script dédié](tools/boussole-confirmation-inscription/README.md), hors de l’API ([état](docs/ETAT_CONFIRMATION_INSCRIPTION_ATELIERS_2026-12-10.md)).
 
+Le mail de confirmation propose « Google Agenda » et « Apple / Outlook » (`GET /api/ateliers/:id/calendrier.ics`) : voir le [mode d’emploi du script](tools/boussole-confirmation-inscription/README.md).
+
 ## Déploiement Coolify
 
 Le déploiement final utilise trois ressources : le portail Nginx, une base PostgreSQL privée et l’API partenaire. Un quatrième élément, le workflow Dreamlit, délivre les e-mails après connexion à la boîte d’envoi. La procédure pas à pas est documentée ; elle comprend les domaines, les variables, les droits PostgreSQL, les tests de pilote et les sauvegardes.
