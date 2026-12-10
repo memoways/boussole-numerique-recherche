@@ -1,3 +1,12 @@
+# HANDOFF — Confirmation d’inscription aux ateliers
+
+> 10 décembre 2026. Détail : [`docs/ETAT_CONFIRMATION_INSCRIPTION_ATELIERS_2026-12-10.md`](./docs/ETAT_CONFIRMATION_INSCRIPTION_ATELIERS_2026-12-10.md).
+
+- **État** : en service. Script Google dédié ([mode d’emploi](./tools/boussole-confirmation-inscription/README.md)), essai réel reçu, site fusionné.
+- **Reste** : rien pour ce lot. L’envoi générique (« Envois Gmail ») n’a pas été revérifié par un envoi réel depuis son remplacement.
+
+---
+
 # HANDOFF — Refonte visuelle « spectre » (direction non choisie, concept en réflexion dans Notion)
 
 > Mis à jour le 17 novembre 2026. Plan validé : [`docs/PLAN_REFONTE_VISUELLE_SPECTRE_2026-11-17.md`](./docs/PLAN_REFONTE_VISUELLE_SPECTRE_2026-11-17.md). États : [lot 0](./docs/ETAT_REFONTE_VISUELLE_LOT0_2026-11-17.md), [lot 1](./docs/ETAT_REFONTE_VISUELLE_LOT1_2026-11-17.md), [lot 1 bis](./docs/ETAT_REFONTE_VISUELLE_LOT1BIS_2026-11-17.md).

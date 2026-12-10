@@ -5,6 +5,8 @@ Commun à toutes les initiatives (Boussole, Memoways, Gamiways, etc.). Un script
 - **envoyer** (toutes les minutes) les fiches que le bouton Notion a mises en file (`Statut = À expédier`), sans la mention « Envoyé via Notion Automations » que le bouton d’envoi de Notion ajoutait ;
 - **suivre** (toutes les 5 minutes) les messages écrits à la main avec le lien Gmail prérempli, et passer la fiche à « Envoyé ».
 
+La confirmation automatique des inscriptions aux ateliers Boussole est un [script à part](../boussole-confirmation-inscription/README.md), dans son propre projet Apps Script. Ne pas la coller ici.
+
 ## Envoi par bouton
 
 | Élément Notion | Rôle |
@@ -42,4 +44,4 @@ Pour arrêter : onglet Déclencheurs, supprimer `sendQueuedEmails` et `syncSentE
 
 ## Test local
 
-`node tools/gmail-notion-sync/Code.test.cjs` vérifie l’envoi avec des services simulés, sans réseau ni message réel.
+`node tools/gmail-notion-sync/Code.test.cjs` (ou `pnpm test:gmail`, inclus dans `pnpm verify`) vérifie l’envoi avec des services simulés, sans réseau ni message réel.

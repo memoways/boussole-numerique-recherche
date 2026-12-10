@@ -1,5 +1,9 @@
 # STORY.md — Boussole Numérique Culture
 
+## 10 décembre 2026 — Une trace pour chaque inscription
+
+S’inscrire à un atelier ne laissait rien dans la boîte de la personne : ni date, ni lieu. Ulrich a choisi un script Google plutôt que Dreamlit ou Plunk, puis a voulu qu’il soit séparé de l’envoi générique : un script par usage, pour une confirmation qui part de son adresse et à laquelle on peut répondre. Le texte se modifie dans Notion ; les détails viennent de la fiche de l’atelier, si bien qu’un nouvel atelier ne demande aucun réglage. Voir [`docs/ETAT_CONFIRMATION_INSCRIPTION_ATELIERS_2026-12-10.md`](docs/ETAT_CONFIRMATION_INSCRIPTION_ATELIERS_2026-12-10.md).
+
 ## 10 décembre 2026 — Un message qui ressemble au sien
 
 Le bouton Notion envoie bien depuis le Gmail d’Ulrich, mais signe « Envoyé via Notion Automations ». Pour des invitations personnelles, il préfère un envoi sans cette mention : le bouton met la fiche en file et son script Google l’expédie, uniquement sur son clic. L’essai réel du 10 décembre est arrivé sans la mention. Voir [`docs/ETAT_ENVOIS_SANS_MENTION_2026-12-10.md`](docs/ETAT_ENVOIS_SANS_MENTION_2026-12-10.md).
@@ -209,7 +213,7 @@ Le calendrier public est désormais le même sur l’accueil, `/partenaires`, `/
 
 ### Ateliers et inscription en ligne (15 octobre 2026)
 
-Les échanges et ateliers de fin 2026 – début 2027 ont maintenant une page à eux : `/ateliers`. L’équipe y gère les dates dans Notion (base « Ateliers Boussole »), le site les affiche, et chaque personne peut s’inscrire depuis la carte de l’atelier ; l’inscription arrive dans la base « Inscriptions ateliers Boussole ». Le choix de ne rien stocker ailleurs qu’en Notion suit celui des retours du démonstrateur : l’équipe travaille déjà dans Notion, aucune base n’est ajoutée à exploiter, et l’API réutilise la même intégration « Boussole démo ». Aucun e-mail de confirmation n’est envoyé ; le message de succès le dit et invite à garder la date. Les places restantes sont calculées sur les inscriptions non annulées, avec une capacité de 15 par défaut, et l’API revérifie ouverture, places et doublon avant chaque écriture. L’accueil et `/partenaires` renvoient vers la page. Voir [`docs/ETAT_ATELIERS_INSCRIPTION_2026-10-15.md`](docs/ETAT_ATELIERS_INSCRIPTION_2026-10-15.md).
+Les échanges et ateliers de fin 2026 – début 2027 ont maintenant une page à eux : `/ateliers`. L’équipe y gère les dates dans Notion (base « Ateliers Boussole »), le site les affiche, et chaque personne peut s’inscrire depuis la carte de l’atelier ; l’inscription arrive dans la base « Inscriptions ateliers Boussole ». Le choix de ne rien stocker ailleurs qu’en Notion suit celui des retours du démonstrateur : l’équipe travaille déjà dans Notion, aucune base n’est ajoutée à exploiter, et l’API réutilise la même intégration « Boussole démo ». À l’ouverture, aucun e-mail de confirmation n’était envoyé (changé le 10 décembre 2026). Les places restantes sont calculées sur les inscriptions non annulées, avec une capacité de 15 par défaut, et l’API revérifie ouverture, places et doublon avant chaque écriture. L’accueil et `/partenaires` renvoient vers la page. Voir [`docs/ETAT_ATELIERS_INSCRIPTION_2026-10-15.md`](docs/ETAT_ATELIERS_INSCRIPTION_2026-10-15.md).
 
 ### Menu simplifié et page « Participer au projet » (16 octobre 2026)
 

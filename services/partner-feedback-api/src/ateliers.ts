@@ -1,8 +1,9 @@
 /**
  * Ateliers Boussole : liste publique et inscriptions, stockées uniquement dans Notion.
  * Les deux bases (« Ateliers Boussole » et « Inscriptions ateliers Boussole ») sont lues et écrites par
- * l’intégration « Boussole démo » via les endpoints data sources de l’API Notion récente. Aucun e-mail n’est
- * envoyé, aucune donnée personnelle ne quitte l’API : la liste publique ne contient que des champs d’atelier.
+ * l’intégration « Boussole démo » via les endpoints data sources de l’API Notion récente. L’API n’envoie aucun
+ * e-mail (la confirmation part de `tools/boussole-confirmation-inscription/`) ;
+ * la liste publique ne contient que des champs d’atelier.
  */
 import { z } from "zod";
 

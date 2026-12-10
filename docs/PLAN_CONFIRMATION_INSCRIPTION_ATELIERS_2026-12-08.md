@@ -1,6 +1,6 @@
 # Plan — confirmation par e-mail après inscription à un atelier (8 décembre 2026)
 
-**Statut : proposé, en attente de l’accord d’Ulrich. Rien n’est construit, aucun e-mail envoyé, aucune inscription de test.**
+**Statut : approuvé par Ulrich le 10 décembre 2026 (script Google). Ce document garde l’analyse du 8 décembre ; le comportement construit est décrit dans [l’état du 10 décembre](./ETAT_CONFIRMATION_INSCRIPTION_ATELIERS_2026-12-10.md).**
 
 ## Aujourd’hui (vérifié le 8 décembre)
 
