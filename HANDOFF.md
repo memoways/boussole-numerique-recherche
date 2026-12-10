@@ -3,7 +3,7 @@
 > 10 décembre 2026. Détail : [`docs/ETAT_CONFIRMATION_INSCRIPTION_ATELIERS_2026-12-10.md`](./docs/ETAT_CONFIRMATION_INSCRIPTION_ATELIERS_2026-12-10.md).
 
 - **État** : en service. Script Google dédié ([mode d’emploi](./tools/boussole-confirmation-inscription/README.md)), essai réel reçu, site fusionné et en ligne.
-- **Boutons agenda** : code fusionné (#51), API déployée et fichier `.ics` vérifié en ligne le 10 décembre 2026. Nouveau `Code.gs` collé dans le projet Apps Script par Ulrich. Reste un essai réel (avec son accord) : les boutons n’ont pas encore été vus dans un vrai mail.
+- **Boutons agenda** : en service. Code fusionné (#51), API déployée, `Code.gs` mis à jour par Ulrich. Essai réel le 10 décembre 2026 : un mail reçu, les deux boutons vérifiés par Ulrich (titre, 19h00–22h00 à Genève, lieu), fiche d’essai passée à `Annulé`.
 - **Reste** : rien pour ce lot. L’envoi générique (« Envois Gmail ») n’a pas été revérifié par un envoi réel depuis son remplacement.
 
 ---

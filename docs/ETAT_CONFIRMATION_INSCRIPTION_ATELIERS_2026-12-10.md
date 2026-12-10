@@ -32,7 +32,8 @@ Essai avec l’accord d’Ulrich : une inscription « Ulrich TEST » à l’atel
 - Route publique `GET /api/ateliers/:id/calendrier.ics` : champs publics de l’atelier, horaires en UTC, aucune donnée d’inscrit.
 - Script : mail HTML avec version texte, lien Google Agenda et lien `.ics` sous le texte du modèle Notion.
 - Vérifié par tests (été, hiver, journée entière, échappement) et par un aperçu, sans envoi.
-- API déployée et fichier `.ics` vérifié en ligne. Script mis à jour à la main par Ulrich ; boutons pas encore vus dans un vrai mail.
+- API déployée et fichier `.ics` vérifié en ligne. Script mis à jour à la main par Ulrich.
+- Essai réel avec l’accord d’Ulrich : une seconde inscription « Ulrich TEST » à l’atelier du 11 janvier, à son adresse, faite par l’API publique. Un seul mail, parti à la minute suivante, fiche passée à `Envoyée`. Liens lus dans le mail : Google Agenda de 19h00 à 22h00 (`Europe/Zurich`), `.ics` de 18:00 à 21:00 UTC, même titre et même lieu. Ulrich a ouvert les deux boutons et confirmé titre, horaire et lieu. Fiche passée à `Annulé` ; l’atelier affiche de nouveau 15 places.
 
 ## Limites
 
