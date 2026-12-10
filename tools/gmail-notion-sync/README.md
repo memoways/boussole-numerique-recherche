@@ -30,7 +30,7 @@ Une fiche (statut « À envoyer » ou vide) est marquée quand un message envoy�
 ## Installation ou mise à jour
 
 1. Première fois seulement : créer une intégration interne Notion « Envois Gmail » (lecture et mise à jour du contenu), la connecter à la base « Envois Gmail » (et à « Modèles d’email » si l’objet arrive vide), mais pas à la base des contacts.
-2. Sur <https://script.google.com>, avec le compte qui envoie, ouvrir le projet, remplacer tout le contenu par `Code.gs` et enregistrer. Copier depuis GitHub, ou avec `LANG=en_US.UTF-8 pbcopy` : sans UTF-8, les accents s’abîment et Notion refuse le statut « √Ä exp√©dier ».
+2. Sur <https://script.google.com>, avec le compte qui envoie, ouvrir le projet, remplacer tout le contenu du fichier unique `Code.gs` par `Code.gs` **suivi de** `Confirmations.gs`, puis enregistrer. Depuis ce dossier : `cat Code.gs Confirmations.gs | LANG=en_US.UTF-8 pbcopy`. Coller `Confirmations.gs` seul effacerait l’envoi. Sans UTF-8, les accents s’abîment et Notion refuse le statut « √Ä exp√©dier ».
 3. Première fois seulement : ajouter la propriété du script `NOTION_TOKEN`. Le jeton ne va ni dans le code, ni dans le dépôt, ni dans une conversation.
 4. Choisir la fonction `install`, Exécuter, et accepter l’autorisation Google : le script peut désormais **envoyer** des messages depuis ce compte.
 
@@ -38,7 +38,7 @@ Le nom affiché de l’expéditeur est `SENDER_NAME`. Le script envoie depuis le
 
 ## Confirmation des inscriptions aux ateliers
 
-`Confirmations.gs`, second fichier du même projet Apps Script, envoie toutes les minutes un message à chaque nouvelle inscription faite sur le site. Aucun changement dans `Code.gs`.
+`Confirmations.gs`, ajouté à la suite de `Code.gs` dans le projet Apps Script, envoie toutes les minutes un message à chaque nouvelle inscription faite sur le site.
 
 | Élément | Rôle |
 |---|---|
@@ -52,7 +52,7 @@ Une fiche est marquée avant le départ : elle ne reçoit jamais deux messages. 
 ### Mise en service
 
 1. Connecter à l’intégration « Envois Gmail » les bases « Inscriptions ateliers Boussole » et « Ateliers Boussole » (pas les contacts).
-2. Dans le projet Apps Script, ajouter un fichier script `Confirmations`, y coller `Confirmations.gs`, enregistrer.
+2. Mettre à jour le code comme à l’étape 2 de l’[installation](#installation-ou-mise-à-jour) (les deux fichiers à la suite), enregistrer.
 3. Exécuter `installConfirmations`. Le journal indique la date à partir de laquelle les inscriptions sont confirmées. La fonction s’arrête avant d’activer quoi que ce soit si une base ou le modèle est inaccessible.
 
 Pour arrêter : supprimer le déclencheur `sendRegistrationConfirmations`. Autre initiative : un modèle et une entrée dans `CONFIRMATIONS`, avec les mêmes noms de propriétés.
