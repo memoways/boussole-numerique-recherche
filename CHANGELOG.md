@@ -4,7 +4,7 @@ Ce journal consolide les modifications **effectivement livrées** dans le dépô
 
 ## [Unreleased]
 
-- Mail de confirmation des ateliers : boutons « Google Agenda » (lien prérempli) et « Apple / Outlook » (fichier `.ics`, nouvelle route publique `GET /api/ateliers/:id/calendrier.ics`). Mail en HTML avec version texte ; modèle Notion inchangé. API à déployer, puis script à mettre à jour à la main.
+- Mail de confirmation des ateliers : boutons « Google Agenda » (lien prérempli) et « Apple / Outlook » (fichier `.ics`, nouvelle route publique `GET /api/ateliers/:id/calendrier.ics`). Mail en HTML avec version texte ; modèle Notion inchangé. API déployée et vérifiée ; script à mettre à jour à la main.
 
 - Confirmation d’inscription aux ateliers : un script Google dédié, séparé de l’envoi générique, envoie un message depuis Gmail à chaque nouvelle inscription, et le site l’annonce ([état](docs/ETAT_CONFIRMATION_INSCRIPTION_ATELIERS_2026-12-10.md)). En service, essai réel reçu.
 
