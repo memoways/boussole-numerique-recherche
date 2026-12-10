@@ -82,8 +82,24 @@ assert.strictEqual(world.sent.length, 1);
 const [recipient, subject, body, options] = world.sent[0];
 assert.strictEqual(recipient, 'a@example.com');
 assert.strictEqual(subject, 'Votre inscription à l’atelier du 11 janvier 2027 est enregistrée');
-assert.strictEqual(body, 'Bonjour Ada,\n\nAtelier :\nCinéma — 11 janvier\n\nQuand : lundi 11 janvier 2027, de 19h00 à 22h00\nOù : Maison des Arts du Grütli\nAdresse : 16, rue du Général Dufour\n\nGratuit.\nAucun matériel.\n\nÀ bientôt');
+const [text, links] = body.split('\n\nAjouter à mon agenda\n');
+assert.strictEqual(text, 'Bonjour Ada,\n\nAtelier :\nCinéma — 11 janvier\n\nQuand : lundi 11 janvier 2027, de 19h00 à 22h00\nOù : Maison des Arts du Grütli\nAdresse : 16, rue du Général Dufour\n\nGratuit.\nAucun matériel.\n\nÀ bientôt');
 assert.strictEqual(options.name, 'Ulrich Fischer');
+
+// Calendar links: Geneva time in Google, the workshop file on the API, both in text and in HTML.
+const [google, file] = links.split('\n').map((line) => line.slice(line.indexOf('https://')));
+const query = new URL(google).searchParams;
+assert.strictEqual(query.get('dates'), '20270111T190000/20270111T220000');
+assert.strictEqual(query.get('ctz'), 'Europe/Zurich');
+assert.strictEqual(query.get('text'), 'Cinéma — 11 janvier');
+assert.strictEqual(query.get('location'), 'Maison des Arts du Grütli, 16, rue du Général Dufour');
+assert.strictEqual(query.get('details'), 'Gratuit.\nAucun matériel.');
+assert.strictEqual(file, 'https://api.boussole-culture-recherche.memoways.com/api/ateliers/atelier-1/calendrier.ics');
+assert(options.htmlBody.includes(`href="${google.replace(/&/g, '&amp;')}"`) && options.htmlBody.includes(`href="${file}"`));
+assert(options.htmlBody.includes('Bonjour Ada,<br><br>Atelier :') && options.htmlBody.includes('>Google Agenda</a>'));
+// What the workshop page contains never becomes markup.
+const hostile = run({ rows: [row('1')], page: atelier({ Lieu: rt('<b>"A&B"</b>') }) }).sent[0][3].htmlBody;
+assert(hostile.includes('&lt;b&gt;&quot;A&amp;B&quot;&lt;/b&gt;') && !hostile.includes('<b>'));
 assert.deepStrictEqual(world.patches, [['1', 'Envoi en cours', false], ['1', 'Envoyée', true]]);
 const filter = JSON.stringify(world.queries[0][1].filter);
 for (const part of ['Inscrit', '"Consentement"', '"Confirmation"', '2026-12-10T12:00:00.000Z']) assert(filter.includes(part), part);
@@ -100,6 +116,7 @@ assert(run({ rows: [row('1', { 'Prénom': rt('J.-P.') })] }).sent[0][2].startsWi
 // Date alone, and first day of a month.
 world = run({ rows: [row('1')], page: atelier({ Date: { date: { start: '2027-02-01' } } }) });
 assert(world.sent[0][2].includes('Quand : lundi 1er février 2027\n'));
+assert(world.sent[0][2].includes('dates=20270201%2F20270202&'));
 
 // Nothing leaves: bad address, cancelled workshop.
 for (const options of [

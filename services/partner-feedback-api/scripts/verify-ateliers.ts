@@ -10,6 +10,7 @@ import {
   wallClockToInstant,
   zurichDay,
 } from "../src/ateliers.js";
+import { buildAtelierCalendar, calendarFileName } from "../src/atelier-calendar.js";
 
 const ATELIERS_DS = "ds-ateliers";
 const INSCRIPTIONS_DS = "ds-inscriptions";
@@ -216,6 +217,34 @@ assert.equal(isAtelierId("../pages"), false);
   } finally {
     notion.restore();
   }
+}
+
+// Fichier agenda : UTC (hiver et été), échappement, pliage à 75 octets, journée entière.
+{
+  const winter = normalizeAtelier(atelierPage("a-1", { Titre: { title: text("Cinéma, son ; image — " + "é".repeat(60)) }, "Infos pratiques": { rich_text: text("Gratuit.\nSans matériel \\ rien") } }), 0, NOW)!;
+  const ics = buildAtelierCalendar(winter, NOW);
+  const unfolded = ics.replace(/\r\n /g, "");
+  assert(ics.startsWith("BEGIN:VCALENDAR\r\n") && ics.endsWith("END:VCALENDAR\r\n"));
+  assert(ics.split("\r\n").every((line) => Buffer.byteLength(line) <= 75));
+  for (const line of [
+    "UID:a1@boussole-culture-recherche.memoways.com",
+    "DTSTAMP:20261015T100000Z",
+    "DTSTART:20261112T170000Z",
+    "DTEND:20261112T193000Z",
+    `SUMMARY:Cinéma\\, son \\; image — ${"é".repeat(60)}`,
+    "LOCATION:Salle des Rois\\, Rue du Lac 1\\, Genève",
+    "DESCRIPTION:Gratuit.\\nSans matériel \\\\ rien",
+  ]) assert(unfolded.split("\r\n").includes(line), line);
+  assert(!/ATTENDEE|ORGANIZER|@example/.test(ics));
+  assert.equal(calendarFileName(winter), "co-conception-novembre.ics");
+  assert.equal(calendarFileName({ ...winter, slug: 'a"\r\né b' }), "a-b.ics");
+
+  const summer = normalizeAtelier(atelierPage("a1", { Date: { date: { start: "2027-06-01T18:00:00.000", end: null } }, "Date limite d'inscription": { date: null } }), 0, NOW)!;
+  const summerIcs = buildAtelierCalendar(summer, NOW);
+  assert(summerIcs.includes("DTSTART:20270601T160000Z\r\n") && !summerIcs.includes("DTEND"));
+
+  const wholeDay = normalizeAtelier(atelierPage("a1", { Date: { date: { start: "2026-12-31", end: null } } }), 0, NOW)!;
+  assert(buildAtelierCalendar(wholeDay, NOW).includes("DTSTART;VALUE=DATE:20261231\r\nDTEND;VALUE=DATE:20270101\r\n"));
 }
 
 console.log("Ateliers : normalisation, places, doublons, cache et erreurs vérifiés.");

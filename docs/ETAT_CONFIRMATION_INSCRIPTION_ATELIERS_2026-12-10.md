@@ -27,6 +27,13 @@ Les deux bases sont connectées à l’intégration. Une première version, réu
 
 Essai avec l’accord d’Ulrich : une inscription « Ulrich TEST » à l’atelier du 11 janvier, à son adresse. La fiche est passée à `Envoyée` et le message reçu a l’objet, la date, le lieu, l’adresse et les infos attendus, accents compris. La fiche est ensuite passée à `Annulé`, ce qui libère la place.
 
+## Boutons agenda (même jour)
+
+- Route publique `GET /api/ateliers/:id/calendrier.ics` : champs publics de l’atelier, horaires en UTC, aucune donnée d’inscrit.
+- Script : mail HTML avec version texte, lien Google Agenda et lien `.ics` sous le texte du modèle Notion.
+- Vérifié par tests (été, hiver, journée entière, échappement) et par un aperçu, sans envoi.
+- À faire après la fusion : déployer l’API, puis mettre à jour le script à la main.
+
 ## Limites
 
 - Une inscription antérieure à la mise en service ne reçoit rien automatiquement.

@@ -2,7 +2,8 @@
 
 > 10 décembre 2026. Détail : [`docs/ETAT_CONFIRMATION_INSCRIPTION_ATELIERS_2026-12-10.md`](./docs/ETAT_CONFIRMATION_INSCRIPTION_ATELIERS_2026-12-10.md).
 
-- **État** : en service. Script Google dédié ([mode d’emploi](./tools/boussole-confirmation-inscription/README.md)), essai réel reçu, site fusionné.
+- **État** : en service. Script Google dédié ([mode d’emploi](./tools/boussole-confirmation-inscription/README.md)), essai réel reçu, site fusionné et en ligne.
+- **Boutons agenda** : code livré. Reste à déployer l’API, puis à coller le nouveau `Code.gs` dans le projet Apps Script (dans cet ordre).
 - **Reste** : rien pour ce lot. L’envoi générique (« Envois Gmail ») n’a pas été revérifié par un envoi réel depuis son remplacement.
 
 ---

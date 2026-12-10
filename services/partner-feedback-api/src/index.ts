@@ -11,7 +11,8 @@ import helmet from "helmet";
 import { SignJWT, jwtVerify } from "jose";
 import { z } from "zod";
 import { getConfig } from "./config.js";
-import { AteliersError, createAteliersService, inscriptionSchema, isAtelierId } from "./ateliers.js";
+import { buildAtelierCalendar, calendarFileName } from "./atelier-calendar.js";
+import { AteliersError, createAteliersService, inscriptionSchema, isAtelierId, normalizeId } from "./ateliers.js";
 import { closePool, getPool } from "./db.js";
 import { TranscriptionError, transcribeAudio } from "./deepgram.js";
 import { buildNotionFeedbackPage, createNotionPage, demoFeedbackSchema } from "./demo-feedback.js";
@@ -415,6 +416,25 @@ app.get("/api/ateliers", async (_req, res) => {
   } catch (error) {
     console.error("Ateliers read failed", error instanceof Error ? error.message : "unknown");
     res.status(502).json({ error: "Les ateliers ne peuvent pas être affichés pour le moment.", code: "unavailable" });
+  }
+});
+
+// Lien « Apple / Outlook » du mail de confirmation : champs publics de l’atelier seulement.
+app.get("/api/ateliers/:id/calendrier.ics", async (req, res) => {
+  const notFound = "Cet atelier est introuvable.";
+  if (!ateliers) return res.status(503).type("text/plain").send("Les ateliers ne sont pas encore disponibles.");
+  const { id } = req.params;
+  if (!isAtelierId(id)) return res.status(404).type("text/plain").send(notFound);
+  try {
+    const atelier = (await ateliers.list()).find((candidate) => normalizeId(candidate.id) === normalizeId(id));
+    if (!atelier) return res.status(404).type("text/plain").send(notFound);
+    res.setHeader("Cache-Control", "no-store");
+    res.setHeader("Content-Type", "text/calendar; charset=utf-8");
+    res.setHeader("Content-Disposition", `attachment; filename="${calendarFileName(atelier)}"`);
+    res.send(buildAtelierCalendar(atelier));
+  } catch (error) {
+    console.error("Atelier calendar failed", error instanceof Error ? error.message : "unknown");
+    res.status(502).type("text/plain").send("L’événement ne peut pas être préparé pour le moment.");
   }
 });
 

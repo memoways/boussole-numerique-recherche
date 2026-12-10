@@ -11,6 +11,7 @@ var ATELIERS_DATA_SOURCE_ID = '070a5d73-0636-4c77-b3bc-8ba2ac05cd6c';
 var TEMPLATE_PAGE_ID = '43251168-2fc3-81a2-aa82-eed16f7e6724';
 var NOTION_VERSION = '2025-09-03';
 var SENDER_NAME = 'Ulrich Fischer';
+var API_URL = 'https://api.boussole-culture-recherche.memoways.com';
 
 var CONFIRMATION_SENDING = 'Envoi en cours';
 var CONFIRMATION_SENT = 'Envoyée';
@@ -82,7 +83,7 @@ function confirmRegistrations_(since) {
 /** Marked "Envoi en cours" before the message leaves, so a failure never leads to a second send. */
 function confirmOne_(row, atelier, template) {
   var recipient = textOf_(row.properties['Email']).trim();
-  var message = confirmationMessage_(template, atelier, textOf_(row.properties['Prénom']));
+  var message = confirmationMessage_(template, atelier, textOf_(row.properties['Prénom']), row.properties['Atelier'].relation[0].id);
   var problem = message ? problemWith_(recipient, message.subject, message.body) : 'workshop not published or without date';
   if (problem) {
     console.log('Row ' + row.id + ' not sent: ' + problem);
@@ -92,7 +93,7 @@ function confirmOne_(row, atelier, template) {
 
   setConfirmation_(row, CONFIRMATION_SENDING);
   try {
-    GmailApp.sendEmail(recipient, message.subject, message.body, { name: SENDER_NAME });
+    GmailApp.sendEmail(recipient, message.subject, message.body, { name: SENDER_NAME, htmlBody: message.html });
   } catch (error) {
     console.log('Row ' + row.id + ' not sent: Gmail refused the message');
     setConfirmation_(row, CONFIRMATION_ERROR);
@@ -136,7 +137,7 @@ function readTemplate_() {
 }
 
 /** Returns null when the workshop cannot be confirmed (cancelled, draft, no date). */
-function confirmationMessage_(template, atelier, firstName) {
+function confirmationMessage_(template, atelier, firstName, atelierId) {
   var properties = atelier.properties;
   var status = properties['Statut'] && properties['Statut'].select && properties['Statut'].select.name;
   var date = properties['Date'] && properties['Date'].date;
@@ -153,7 +154,47 @@ function confirmationMessage_(template, atelier, firstName) {
     'adresse': textOf_(properties['Adresse']).trim(),
     'infos': textOf_(properties['Infos pratiques']).trim(),
   };
-  return { subject: fill_(template.subject, values), body: fill_(template.body, values) };
+  var body = fill_(template.body, values);
+  var google = googleCalendarUrl_(title, start, date.end ? localDateTime_(date.end) : null,
+    [values['lieu'], values['adresse']].filter(Boolean).join(', '), values['infos']);
+  var file = API_URL + '/api/ateliers/' + encodeURIComponent(atelierId) + '/calendrier.ics';
+  return {
+    subject: fill_(template.subject, values),
+    body: body + '\n\nAjouter à mon agenda\nGoogle Agenda : ' + google + '\nApple / Outlook : ' + file,
+    html: htmlBody_(body, google, file),
+  };
+}
+
+/** Prefilled event, in Geneva time. A day without time is an all-day event, with an exclusive end. */
+function googleCalendarUrl_(title, start, end, location, details) {
+  var two = function (number) { return (number < 10 ? '0' : '') + number; };
+  var day = function (date, offset) {
+    return new Date(Date.UTC(date.year, date.month - 1, date.day + offset)).toISOString().slice(0, 10).replace(/-/g, '');
+  };
+  var moment = function (date) { return day(date, 0) + 'T' + date.time.replace('h', '') + '00'; };
+  var dates = start.time
+    ? moment(start) + '/' + moment(end && end.time ? end : start)
+    : day(start, 0) + '/' + day(end || start, 1);
+  var query = { action: 'TEMPLATE', text: title, dates: dates, ctz: TIME_ZONE, location: location, details: details };
+  return 'https://calendar.google.com/calendar/render?' + Object.keys(query)
+    .filter(function (key) { return query[key]; })
+    .map(function (key) { return key + '=' + encodeURIComponent(query[key]); })
+    .join('&');
+}
+
+/** The text of the template, escaped, then the two calendar buttons. */
+function htmlBody_(body, google, file) {
+  var escape = function (text) {
+    return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  };
+  var button = function (url, label) {
+    return '<a href="' + escape(url) + '" style="display:inline-block;margin:0 8px 8px 0;padding:10px 16px;' +
+      'background:#262845;color:#ffffff;text-decoration:none;border-radius:2px;font-weight:bold">' + label + '</a>';
+  };
+  return '<div style="font-family:Arial,sans-serif;font-size:14px;line-height:1.5">' +
+    '<div>' + escape(body).replace(/\n/g, '<br>') + '</div>' +
+    '<p style="margin:24px 0 8px">Ajouter à mon agenda :</p>' +
+    '<div>' + button(google, 'Google Agenda') + button(file, 'Apple / Outlook') + '</div></div>';
 }
 
 /** Line by line: an empty first name leaves "Bonjour,", any other empty value removes its line. */
