@@ -1,6 +1,6 @@
 # État — confirmation d’inscription aux ateliers — 10 décembre 2026
 
-**Construit et testé avec des services simulés. Aucun e-mail envoyé, aucune inscription de test.**
+**En service depuis le 10 décembre 2026 dans son propre projet Apps Script. Essai réel réussi.**
 
 ## Choix
 
@@ -21,6 +21,13 @@ Ulrich a ensuite demandé de séparer les usages : l’envoi générique et la c
 - Site : la confirmation est annoncée sous le champ d’adresse et dans le message de succès, sans délai promis. L’API ne change pas.
 - Contrôles : `pnpm verify` ; fenêtre d’inscription vue sur ordinateur et mobile avec une API simulée.
 
-## Reste à faire
+## Mise en service et essai
 
-Les deux bases sont connectées. Une première version réunie avec l’envoi générique, dans un seul projet Apps Script, a été installée ce jour : la retirer, installer le script séparé, faire un essai réel vers l’adresse d’Ulrich avec son accord, puis fusionner (le site ne doit pas annoncer l’e-mail avant). L’inscription antérieure à la mise en service ne reçoit rien automatiquement.
+Les deux bases sont connectées à l’intégration. Une première version, réunie avec l’envoi générique, a été retirée ; l’ancien projet ne contient plus que l’envoi, le nouveau que la confirmation.
+
+Essai avec l’accord d’Ulrich : une inscription « Ulrich TEST » à l’atelier du 11 janvier, à son adresse. La fiche est passée à `Envoyée` et le message reçu a l’objet, la date, le lieu, l’adresse et les infos attendus, accents compris. La fiche est ensuite passée à `Annulé`, ce qui libère la place.
+
+## Limites
+
+- Une inscription antérieure à la mise en service ne reçoit rien automatiquement.
+- L’envoi générique, remis dans son projet, n’a pas été revérifié par un envoi réel.
