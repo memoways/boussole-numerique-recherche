@@ -1,5 +1,9 @@
 # STORY.md — Boussole Numérique Culture
 
+## 10 décembre 2026 — Un message qui ressemble au sien
+
+Le bouton Notion envoie bien depuis le Gmail d’Ulrich, mais signe « Envoyé via Notion Automations ». Pour des invitations personnelles, il préfère un envoi sans cette mention : le bouton met la fiche en file et son script Google l’expédie, uniquement sur son clic. Voir [`docs/ETAT_ENVOIS_SANS_MENTION_2026-12-10.md`](docs/ETAT_ENVOIS_SANS_MENTION_2026-12-10.md).
+
 ## 8 décembre 2026 — Confirmer une inscription : étudier avant de construire
 
 Aujourd’hui, s’inscrire à un atelier n’envoie aucun message. Un plan propose d’étendre le script Google déjà installé, réutilisable pour d’autres initiatives. Il attend l’accord d’Ulrich.

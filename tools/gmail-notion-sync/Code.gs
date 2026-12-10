@@ -1,14 +1,76 @@
 /**
- * Marks rows of the Notion database "Envois Gmail" (all initiatives) as sent once
- * the matching message appears in the "Sent" folder of the account running this script.
+ * Two jobs on the Notion database "Envois Gmail" (all initiatives):
+ * - sendQueuedEmails: sends, from the account running this script, the rows that the
+ *   Notion button queued (status "À expédier"). No Notion footer is added.
+ * - syncSentEmails: marks as sent the rows written by hand through the prefilled
+ *   Gmail link, once the message appears in the "Sent" folder.
  *
- * A row matches when a sent message has the same recipient and the exact subject
+ * For syncSentEmails, a row matches when a sent message has the same recipient and the exact subject
  * of the row's template, and was sent after the row was created.
  *
  * The Notion token lives in Script Properties (NOTION_TOKEN), never in this file.
  */
 var DATA_SOURCE_ID = '43051168-2fc3-818d-98a8-000b45be5569';
 var NOTION_VERSION = '2025-09-03';
+var SENDER_NAME = 'Ulrich Fischer';
+
+var STATUS_QUEUED = 'À expédier';
+var STATUS_SENDING = 'Envoi en cours';
+var STATUS_SENT = 'Envoyé';
+var STATUS_ERROR = 'Erreur';
+
+/**
+ * Sends each queued row once. The row leaves the queue before the message is sent,
+ * so a failure never leads to a second send: it stays "Envoi en cours" or "Erreur".
+ */
+function sendQueuedEmails() {
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(0)) return;
+  try {
+    var rows = queryRows_({ property: 'Statut', select: { equals: STATUS_QUEUED } });
+    var sent = 0;
+    rows.forEach(function (row) {
+      var recipient = textOf_(row.properties['Email']).trim();
+      var subject = textOf_(row.properties['Objet à envoyer']).trim();
+      var body = textOf_(row.properties['Message à envoyer']).trim();
+      var problem = problemWith_(recipient, subject, body);
+      if (problem) {
+        console.log('Row ' + row.id + ' not sent: ' + problem);
+        setStatus_(row, STATUS_ERROR);
+        return;
+      }
+
+      setStatus_(row, STATUS_SENDING);
+      try {
+        GmailApp.sendEmail(recipient, subject, body, { name: SENDER_NAME });
+      } catch (error) {
+        console.log('Row ' + row.id + ' not sent: Gmail refused the message');
+        setStatus_(row, STATUS_ERROR);
+        return;
+      }
+      setStatus_(row, STATUS_SENT, new Date());
+      sent += 1;
+    });
+    if (rows.length) console.log('Queued: ' + rows.length + ', sent: ' + sent);
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/** One recipient only, and no template marker left in the text. */
+function problemWith_(recipient, subject, body) {
+  if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(recipient)) return 'invalid recipient';
+  if (!subject) return 'missing subject';
+  if (!body) return 'missing message';
+  if (/«(prénom|mot)»/.test(subject + body)) return 'template marker left';
+  return '';
+}
+
+function setStatus_(row, status, sentAt) {
+  var properties = { 'Statut': { select: { name: status } } };
+  if (sentAt) properties['Envoyé le'] = { date: { start: sentAt.toISOString() } };
+  notion_('patch', '/pages/' + row.id, { properties: properties });
+}
 
 function syncSentEmails() {
   var updated = 0;
@@ -41,27 +103,31 @@ function syncSentEmails() {
   console.log('Rows marked as sent: ' + updated);
 }
 
-/** Run once: replaces any previous trigger with a run every 5 minutes. */
+/** Run once: replaces previous triggers (sending every minute, tracking every 5). */
 function install() {
   ScriptApp.getProjectTriggers().forEach(function (trigger) {
-    if (trigger.getHandlerFunction() === 'syncSentEmails') ScriptApp.deleteTrigger(trigger);
+    var handler = trigger.getHandlerFunction();
+    if (handler === 'syncSentEmails' || handler === 'sendQueuedEmails') ScriptApp.deleteTrigger(trigger);
   });
+  ScriptApp.newTrigger('sendQueuedEmails').timeBased().everyMinutes(1).create();
   ScriptApp.newTrigger('syncSentEmails').timeBased().everyMinutes(5).create();
+  sendQueuedEmails();
   syncSentEmails();
 }
 
 function fetchPendingRows_() {
+  // New rows often have no status yet: treat them as waiting too.
+  return queryRows_({ or: [
+    { property: 'Statut', select: { equals: 'À envoyer' } },
+    { property: 'Statut', select: { is_empty: true } },
+  ] });
+}
+
+function queryRows_(filter) {
   var rows = [];
   var cursor = null;
   do {
-    // New rows often have no status yet: treat them as waiting too.
-    var body = {
-      filter: { or: [
-        { property: 'Statut', select: { equals: 'À envoyer' } },
-        { property: 'Statut', select: { is_empty: true } },
-      ] },
-      page_size: 100,
-    };
+    var body = { filter: filter, page_size: 100 };
     if (cursor) body.start_cursor = cursor;
     var page = notion_('post', '/data_sources/' + DATA_SOURCE_ID + '/query', body);
     rows = rows.concat(page.results);

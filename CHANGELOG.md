@@ -4,6 +4,8 @@ Ce journal consolide les modifications **effectivement livrées** dans le dépô
 
 ## [Unreleased]
 
+- Envois Gmail : le script envoie les fiches mises en file par le bouton Notion, sans la mention « Envoyé via Notion Automations » ([état](docs/ETAT_ENVOIS_SANS_MENTION_2026-12-10.md)). Testé avec services simulés ; installation et réglage du bouton à faire.
+
 - Confirmation d’inscription aux ateliers : état vérifié et plan proposé ([document](docs/PLAN_CONFIRMATION_INSCRIPTION_ATELIERS_2026-12-08.md)). Documentation seule, aucun envoi.
 
 - Envois Gmail : une automatisation Notion recopie l’adresse du contact dans `Email`, sans donner au script l’accès à la base des contacts.
