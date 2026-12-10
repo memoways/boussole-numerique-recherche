@@ -4,6 +4,8 @@ Ce journal consolide les modifications **effectivement livrées** dans le dépô
 
 ## [Unreleased]
 
+- Envois Gmail sans mention Notion en service (10 décembre 2026) : bouton réglé sur la mise en file, script installé, essai réel reçu. Formule `Message final` corrigée dans le mode d’emploi.
+
 - Envois Gmail : le script envoie les fiches mises en file par le bouton Notion, sans la mention « Envoyé via Notion Automations » ([état](docs/ETAT_ENVOIS_SANS_MENTION_2026-12-10.md)). Testé avec services simulés ; installation et réglage du bouton à faire.
 
 - Confirmation d’inscription aux ateliers : état vérifié et plan proposé ([document](docs/PLAN_CONFIRMATION_INSCRIPTION_ATELIERS_2026-12-08.md)). Documentation seule, aucun envoi.

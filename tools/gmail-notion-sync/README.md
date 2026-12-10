@@ -16,8 +16,10 @@ Commun à toutes les initiatives (Boussole, Memoways, Gamiways, etc.). Un script
 Formule `Message final` :
 
 ```text
-replaceAll(replaceAll(replaceAll(prop("Corps modèle").first(), "«prénom»", if(empty(prop("Prénom")), prop("Prénom contact").first(), prop("Prénom"))), "«mot»", prop("Mot personnel")), "\n{3,}", "\n\n")
+replaceAll(replaceAll(replaceAll(prop("Corps modèle"), "«prénom»", if(empty(prop("Prénom")), format(prop("Prénom contact")), prop("Prénom"))), "«mot»", prop("Mot personnel")), "\n{3,}", "\n\n")
 ```
+
+Dans l’action « Modifier cette page » du bouton, l’objet s’écrit `Cette page.Objet modèle.first()` et le message `Cette page.Message final`.
 
 Statuts : `À expédier` (en file), `Envoi en cours`, `Envoyé`, `Erreur`. Une fiche quitte la file avant l’envoi : elle ne part jamais deux fois. `Erreur` signifie adresse non valide (une seule par fiche), objet ou message vide, repère « prénom » ou « mot » resté, ou refus de Gmail. Une fiche bloquée sur `Envoi en cours` : vérifier les messages envoyés avant de la remettre en file.
 
@@ -28,7 +30,7 @@ Une fiche (statut « À envoyer » ou vide) est marquée quand un message envoy�
 ## Installation ou mise à jour
 
 1. Première fois seulement : créer une intégration interne Notion « Envois Gmail » (lecture et mise à jour du contenu), la connecter à la base « Envois Gmail » (et à « Modèles d’email » si l’objet arrive vide), mais pas à la base des contacts.
-2. Sur <https://script.google.com>, avec le compte qui envoie, ouvrir le projet, remplacer tout le contenu par `Code.gs` et enregistrer.
+2. Sur <https://script.google.com>, avec le compte qui envoie, ouvrir le projet, remplacer tout le contenu par `Code.gs` et enregistrer. Copier depuis GitHub, ou avec `LANG=en_US.UTF-8 pbcopy` : sans UTF-8, les accents s’abîment et Notion refuse le statut « √Ä exp√©dier ».
 3. Première fois seulement : ajouter la propriété du script `NOTION_TOKEN`. Le jeton ne va ni dans le code, ni dans le dépôt, ni dans une conversation.
 4. Choisir la fonction `install`, Exécuter, et accepter l’autorisation Google : le script peut désormais **envoyer** des messages depuis ce compte.
 
