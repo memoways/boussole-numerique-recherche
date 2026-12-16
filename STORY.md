@@ -1,5 +1,9 @@
 # STORY.md — Boussole Numérique Culture
 
+## 16 décembre 2026 — L’échange dans la fiche, pas à côté
+
+Pour suivre une conversation, Ulrich glisse l’e-mail sur l’étiquette « Mesh ». Le fil doit alors apparaître dans le corps de la fiche Mesh Contacts de la personne, pas dans une page à part qui ne laisserait qu’un lien. Le script qui le fera est séparé de l’envoi Gmail : cette intégration-là n’ouvre pas les contacts. Il est dans le dépôt, en mode essai, et n’a encore rien écrit dans une vraie fiche. On ne sait pas si la synchro Mesh conservera ce texte : c’est le premier contrôle à faire après l’installation. Voir [`docs/ETAT_MESH_DEPUIS_GMAIL_2026-12-16.md`](docs/ETAT_MESH_DEPUIS_GMAIL_2026-12-16.md).
+
 ## 10 décembre 2026 — Une trace pour chaque inscription
 
 S’inscrire à un atelier ne laissait rien dans la boîte de la personne : ni date, ni lieu. Ulrich a choisi un script Google plutôt que Dreamlit ou Plunk, puis a voulu qu’il soit séparé de l’envoi générique : un script par usage, pour une confirmation qui part de son adresse et à laquelle on peut répondre. Le texte se modifie dans Notion ; les détails viennent de la fiche de l’atelier, si bien qu’un nouvel atelier ne demande aucun réglage. Voir [`docs/ETAT_CONFIRMATION_INSCRIPTION_ATELIERS_2026-12-10.md`](docs/ETAT_CONFIRMATION_INSCRIPTION_ATELIERS_2026-12-10.md).
