@@ -38,4 +38,4 @@ Essai avec l’accord d’Ulrich : une inscription « Ulrich TEST » à l’atel
 ## Limites
 
 - Une inscription antérieure à la mise en service ne reçoit rien automatiquement.
-- L’envoi générique, remis dans son projet, n’a pas été revérifié par un envoi réel.
+- L’envoi générique, remis dans son projet, n’a pas été revérifié par un envoi réel. Depuis le 16 décembre 2026, son code n’est plus dans ce dépôt (dépôt privé `memoways/memoways-automations`).
