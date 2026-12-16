@@ -5,7 +5,7 @@ Commun à toutes les initiatives (Boussole, Memoways, Gamiways, etc.). Un script
 - **envoyer** (toutes les minutes) les fiches que le bouton Notion a mises en file (`Statut = À expédier`), sans la mention « Envoyé via Notion Automations » que le bouton d’envoi de Notion ajoutait ;
 - **suivre** (toutes les 5 minutes) les messages écrits à la main avec le lien Gmail prérempli, et passer la fiche à « Envoyé ».
 
-La confirmation automatique des inscriptions aux ateliers Boussole est un [script à part](../boussole-confirmation-inscription/README.md), dans son propre projet Apps Script. Ne pas la coller ici.
+La confirmation automatique des inscriptions aux ateliers Boussole est un [script à part](../boussole-confirmation-inscription/README.md), dans son propre projet Apps Script. Ne pas la coller ici. La copie des fils étiquetés « Mesh » dans le corps des fiches Mesh Contacts est aussi un [script à part](../mesh-depuis-gmail/README.md) : l’intégration « Envois Gmail » n’a pas accès à cette base.
 
 ## Envoi par bouton
 

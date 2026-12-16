@@ -4,6 +4,8 @@ Ce journal consolide les modifications **effectivement livrées** dans le dépô
 
 ## [Unreleased]
 
+- Mesh depuis Gmail : script Apps Script séparé (`tools/mesh-depuis-gmail/`) qui prépare la copie des fils étiquetés « Mesh » dans le corps de la fiche Mesh Contacts existante. Mode essai par défaut, aucune écriture réelle. Non installé. Détail : [`docs/ETAT_MESH_DEPUIS_GMAIL_2026-12-16.md`](docs/ETAT_MESH_DEPUIS_GMAIL_2026-12-16.md).
+
 - Mail de confirmation des ateliers : boutons « Google Agenda » (lien prérempli) et « Apple / Outlook » (fichier `.ics`, nouvelle route publique `GET /api/ateliers/:id/calendrier.ics`). Mail en HTML avec version texte ; modèle Notion inchangé. API déployée et vérifiée ; script mis à jour ; essai réel réussi le 10 décembre 2026 (deux boutons vérifiés par Ulrich, fiche d’essai annulée).
 
 - Confirmation d’inscription aux ateliers : un script Google dédié, séparé de l’envoi générique, envoie un message depuis Gmail à chaque nouvelle inscription, et le site l’annonce ([état](docs/ETAT_CONFIRMATION_INSCRIPTION_ATELIERS_2026-12-10.md)). En service, essai réel reçu.
