@@ -1,14 +1,16 @@
 # État — envois Gmail sans mention Notion — 10 décembre 2026
 
+> 16 décembre 2026 : le script n’est plus dans ce dépôt. Il vit dans le dépôt privé `memoways/memoways-automations`. Les faits ci-dessous restent ceux du 10 décembre.
+
 ## Constat
 
 Le bouton Notion « Envoyer email » (action « Send mail to ») fonctionne depuis le 9 décembre, test réel reçu. Il ajoute en bas de chaque message « Envoyé via Notion Automations ». Aucune option de l’action ni de la documentation consultée ne permet de la retirer. Ulrich a choisi d’envoyer par le script Google.
 
 Piège résolu le 9 décembre : l’autorisation Gmail d’une automatisation Notion est distincte de la connexion des Réglages. Compte affiché en rouge : « Ajouter un compte Gmail » depuis l’automatisation, sans rien déconnecter. Notion marquait « Envoyé » même quand l’envoi échouait.
 
-## Livré dans le dépôt
+## Livré alors dans ce dépôt
 
-Envoi des fiches mises en file par le script, décrit dans [`tools/gmail-notion-sync/README.md`](../tools/gmail-notion-sync/README.md), testé avec des services simulés.
+L’envoi des fiches mises en file a été écrit ici et testé avec des services simulés. Le code a quitté ce dépôt le 16 décembre 2026 pour le dépôt privé `memoways/memoways-automations`.
 
 ## En service depuis le 10 décembre
 

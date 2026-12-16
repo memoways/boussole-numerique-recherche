@@ -4,7 +4,7 @@ Ce journal consolide les modifications **effectivement livrées** dans le dépô
 
 ## [Unreleased]
 
-- Mesh depuis Gmail : script Apps Script séparé (`tools/mesh-depuis-gmail/`) qui prépare la copie des fils étiquetés « Mesh » dans le corps de la fiche Mesh Contacts existante. Mode essai par défaut, aucune écriture réelle. Non installé. Détail : [`docs/ETAT_MESH_DEPUIS_GMAIL_2026-12-16.md`](docs/ETAT_MESH_DEPUIS_GMAIL_2026-12-16.md).
+- Retrait des scripts Apps Script internes MemoWays `tools/gmail-notion-sync/` et `tools/mesh-depuis-gmail/`, migrés vers le dépôt privé `memoways/memoways-automations`. Ce dépôt conserve `tools/boussole-confirmation-inscription/`. `pnpm test:gmail` ne lance plus que son test. Détail : [`docs/ETAT_RETRAIT_SCRIPTS_GMAIL_MEMOWAYS_2026-12-16.md`](docs/ETAT_RETRAIT_SCRIPTS_GMAIL_MEMOWAYS_2026-12-16.md).
 
 - Mail de confirmation des ateliers : boutons « Google Agenda » (lien prérempli) et « Apple / Outlook » (fichier `.ics`, nouvelle route publique `GET /api/ateliers/:id/calendrier.ics`). Mail en HTML avec version texte ; modèle Notion inchangé. API déployée et vérifiée ; script mis à jour ; essai réel réussi le 10 décembre 2026 (deux boutons vérifiés par Ulrich, fiche d’essai annulée).
 
@@ -24,7 +24,7 @@ Ce journal consolide les modifications **effectivement livrées** dans le dépô
 
 - Envois Gmail depuis Notion rendus génériques : bases « Modèles d’email » et « Envois Gmail », différenciées par la base Initiatives.
 
-- Envois Gmail depuis Notion : script Google Apps Script (`tools/gmail-notion-sync/`) qui passe la fiche à « Envoyé » avec la date d’envoi. Installation à faire ; testé avec services simulés.
+- Envois Gmail depuis Notion : script Google Apps Script qui passe la fiche à « Envoyé » avec la date d’envoi. Testé avec services simulés. Code retiré de ce dépôt le 16 décembre 2026 (`memoways/memoways-automations`).
 
 - Envois Gmail depuis Notion : le texte d’essai quitte la ligne « TEST » ; un « mot personnel » vide ne laisse plus de ligne blanche.
 

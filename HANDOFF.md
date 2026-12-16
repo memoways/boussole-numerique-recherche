@@ -4,7 +4,7 @@
 
 - **État** : en service. Script Google dédié ([mode d’emploi](./tools/boussole-confirmation-inscription/README.md)), essai réel reçu, site fusionné et en ligne.
 - **Boutons agenda** : en service. Code fusionné (#51), API déployée, `Code.gs` mis à jour par Ulrich. Essai réel le 10 décembre 2026 : un mail reçu, les deux boutons vérifiés par Ulrich (titre, 19h00–22h00 à Genève, lieu), fiche d’essai passée à `Annulé`.
-- **Reste** : rien pour ce lot. L’envoi générique (« Envois Gmail ») n’a pas été revérifié par un envoi réel depuis son remplacement.
+- **Reste** : rien pour ce lot. L’envoi générique (« Envois Gmail ») n’a pas été revérifié par un envoi réel depuis son remplacement. Son code a quitté ce dépôt le 16 décembre 2026 pour le dépôt privé `memoways/memoways-automations`.
 
 ---
 

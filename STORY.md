@@ -1,8 +1,12 @@
 # STORY.md — Boussole Numérique Culture
 
+## 16 décembre 2026 — Les scripts MemoWays quittent ce dépôt
+
+Deux projets Apps Script internes à MemoWays avaient été rangés ici : l’envoi des fiches « Envois Gmail » et la copie des fils étiquetés « Mesh » dans le corps de la fiche contact. Ils vivent désormais dans le dépôt privé `memoways/memoways-automations`. Ce dépôt ne garde que la confirmation d’inscription aux ateliers. Voir [`docs/ETAT_RETRAIT_SCRIPTS_GMAIL_MEMOWAYS_2026-12-16.md`](docs/ETAT_RETRAIT_SCRIPTS_GMAIL_MEMOWAYS_2026-12-16.md).
+
 ## 16 décembre 2026 — L’échange dans la fiche, pas à côté
 
-Pour suivre une conversation, Ulrich glisse l’e-mail sur l’étiquette « Mesh ». Le fil doit alors apparaître dans le corps de la fiche Mesh Contacts de la personne, pas dans une page à part qui ne laisserait qu’un lien. Le script qui le fera est séparé de l’envoi Gmail : cette intégration-là n’ouvre pas les contacts. Il est dans le dépôt, en mode essai, et n’a encore rien écrit dans une vraie fiche. On ne sait pas si la synchro Mesh conservera ce texte : c’est le premier contrôle à faire après l’installation. Voir [`docs/ETAT_MESH_DEPUIS_GMAIL_2026-12-16.md`](docs/ETAT_MESH_DEPUIS_GMAIL_2026-12-16.md).
+Pour suivre une conversation, Ulrich glisse l’e-mail sur l’étiquette « Mesh ». Le fil doit alors apparaître dans le corps de la fiche Mesh Contacts de la personne, pas dans une page à part qui ne laisserait qu’un lien. Le script est séparé de l’envoi Gmail : cette intégration-là n’ouvre pas les contacts. Écrit ici en mode essai, il a quitté ce dépôt le jour même. On ne sait pas si la synchro Mesh conservera ce texte : c’est le premier contrôle à faire après l’installation, dans `memoways/memoways-automations`.
 
 ## 10 décembre 2026 — Une trace pour chaque inscription
 

@@ -24,7 +24,7 @@ Nouvel usage : créer un modèle, choisir son `Initiative` et son `Expéditeur`,
 
 ## Fonctionnement
 
-La formule `Gmail` remplace `«prénom»` et `«mot»` dans le corps du modèle et fabrique un lien de rédaction Gmail prérempli. Le message se relit, se modifie et s’envoie à la main dans Gmail. Le script de [`tools/gmail-notion-sync/`](../tools/gmail-notion-sync/README.md), installé le 8 décembre dans le compte ulrich.fischer@memoways.com (« Envois Gmail depuis Notion »), met `Statut` et `Envoyé le` à jour.
+La formule `Gmail` remplace `«prénom»` et `«mot»` dans le corps du modèle et fabrique un lien de rédaction Gmail prérempli. Le message se relit, se modifie et s’envoie à la main dans Gmail. Le script installé le 8 décembre dans le compte ulrich.fischer@memoways.com (« Envois Gmail depuis Notion ») met `Statut` et `Envoyé le` à jour. Depuis le 16 décembre 2026, son code n’est plus dans ce dépôt : il vit dans le dépôt privé `memoways/memoways-automations`.
 
 Essai réel du 8 décembre : message envoyé à 17:30 à soi-même, fiche « TEST » passée à « Envoyé » vers 17:45 avec l’heure d’envoi, sans saisie manuelle. Les exécutions de 17:33 et 17:34 n’avaient rien marqué ; la cause de ce délai n’est pas établie.
 

@@ -4,9 +4,9 @@ Ce dossier réunit les documents nécessaires au développement, à l’exploita
 
 | Document | Contenu | Quand le consulter |
 |---|---|---|
-| [État — Mesh depuis Gmail — 16 décembre 2026](./ETAT_MESH_DEPUIS_GMAIL_2026-12-16.md) | Script séparé qui copie un fil étiqueté « Mesh » dans le corps de la fiche Mesh Contacts. Non installé. | Avant d’installer le script ou de reprendre l’échange dans la fiche. |
+| [État — retrait des scripts Gmail MemoWays — 16 décembre 2026](./ETAT_RETRAIT_SCRIPTS_GMAIL_MEMOWAYS_2026-12-16.md) | `gmail-notion-sync` et `mesh-depuis-gmail` ont quitté ce dépôt pour `memoways/memoways-automations`. La confirmation Boussole reste. | Avant de chercher un script Gmail interne MemoWays dans ce dépôt. |
 | [État — confirmation d’inscription aux ateliers — 10 décembre 2026](./ETAT_CONFIRMATION_INSCRIPTION_ATELIERS_2026-12-10.md) | Envoi par le script Google : choix, éléments livrés, mise en service. | Avant de toucher à l’inscription ou à son e-mail. |
-| [État — envois Gmail sans mention Notion — 10 décembre 2026](./ETAT_ENVOIS_SANS_MENTION_2026-12-10.md) | Bouton Notion mis en file, envoi par script, vérifié en réel. | Avant tout envoi depuis « Envois Gmail ». |
+| [État — envois Gmail sans mention Notion — 10 décembre 2026](./ETAT_ENVOIS_SANS_MENTION_2026-12-10.md) | Bouton Notion mis en file, essai réel du 10 décembre. Le script n’est plus dans ce dépôt. | Avant tout envoi depuis « Envois Gmail ». |
 | [Plan — confirmation d’inscription aux ateliers — 8 décembre 2026](./PLAN_CONFIRMATION_INSCRIPTION_ATELIERS_2026-12-08.md) | État vérifié le 8 décembre, services d’envoi comparés, consentement, plan approuvé le 10 décembre. | Avant de construire un e-mail automatique d’inscription. |
 | [État — envois Gmail depuis Notion — 8 décembre 2026](./ETAT_ENVOIS_GMAIL_NOTION_2026-12-08.md) | Modèles, lignes d’envoi, lien Gmail prérempli, limites et suites. | Avant tout envoi logistique ou toute évolution des emails ateliers. |
 | [Plan de refonte visuelle « spectre » — 17 novembre 2026](./PLAN_REFONTE_VISUELLE_SPECTRE_2026-11-17.md) | Critique Impeccable (24/40), décisions d’Ulrich (couleurs Memoways, spectre arc-en-ciel, blocs bruts, grotesque libre), sept lots et prompt du lot 0. | Avant tout lot de refonte visuelle ou toute modification de palette, police ou layout. |
