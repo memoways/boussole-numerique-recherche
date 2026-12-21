@@ -1,5 +1,9 @@
 # STORY.md — Boussole Numérique Culture
 
+## 21 décembre 2026 — Repartir d’un nouvel ordinateur sur des bases saines
+
+En reprenant le projet sur un autre Mac, Ulrich a demandé un état des lieux : local et GitHub alignés, code vérifié, connexions en place. L’audit a trouvé le dépôt propre et le site en ligne, mais aussi des dépendances vulnérables, dont une faille critique dans Express côté API partenaire. Elles ont été mises à jour dans un lot dédié ; il ne reste ni alerte critique ni élevée. Au passage, le Node actif de ce Mac (v26) ne convenait pas : le projet demande Node 22 et pnpm 10.33.
+
 ## 16 décembre 2026 — Les scripts MemoWays quittent ce dépôt
 
 Deux projets Apps Script internes à MemoWays avaient été rangés ici : l’envoi des fiches « Envois Gmail » et la copie des fils étiquetés « Mesh » dans le corps de la fiche contact. Ils vivent désormais dans le dépôt privé `memoways/memoways-automations`. Ce dépôt ne garde que la confirmation d’inscription aux ateliers. Voir [`docs/ETAT_RETRAIT_SCRIPTS_GMAIL_MEMOWAYS_2026-12-16.md`](docs/ETAT_RETRAIT_SCRIPTS_GMAIL_MEMOWAYS_2026-12-16.md).
