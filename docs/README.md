@@ -4,6 +4,7 @@ Ce dossier réunit les documents nécessaires au développement, à l’exploita
 
 | Document | Contenu | Quand le consulter |
 |---|---|---|
+| [État — correction des dépendances vulnérables — 21 décembre 2026](./ETAT_CORRECTION_DEPENDANCES_2026-12-21.md) | Audit `pnpm audit --prod` ramené à 0 critique et 0 élevée (nodemailer 10, zod, overrides). | Avant de modifier les overrides ou de relancer un audit. |
 | [État — retrait des scripts Gmail MemoWays — 16 décembre 2026](./ETAT_RETRAIT_SCRIPTS_GMAIL_MEMOWAYS_2026-12-16.md) | `gmail-notion-sync` et `mesh-depuis-gmail` ont quitté ce dépôt pour `memoways/memoways-automations`. La confirmation Boussole reste. | Avant de chercher un script Gmail interne MemoWays dans ce dépôt. |
 | [État — confirmation d’inscription aux ateliers — 10 décembre 2026](./ETAT_CONFIRMATION_INSCRIPTION_ATELIERS_2026-12-10.md) | Envoi par le script Google : choix, éléments livrés, mise en service. | Avant de toucher à l’inscription ou à son e-mail. |
 | [État — envois Gmail sans mention Notion — 10 décembre 2026](./ETAT_ENVOIS_SANS_MENTION_2026-12-10.md) | Bouton Notion mis en file, essai réel du 10 décembre. Le script n’est plus dans ce dépôt. | Avant tout envoi depuis « Envois Gmail ». |

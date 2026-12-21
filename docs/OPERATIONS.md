@@ -5,6 +5,7 @@
 Toute modification est validée localement avec la séquence ci-dessous. Elle reproduit le build qui sera exécuté dans l'image de production.
 
 ```bash
+# Node 22 (.nvmrc) et pnpm 10.33 (champ packageManager) requis
 corepack enable
 pnpm install --frozen-lockfile
 pnpm verify
@@ -34,6 +35,6 @@ En cas de régression en production, sélectionnez dans Coolify le dernier commi
 
 ## Suivi de sécurité des dépendances
 
-Le contrôle `pnpm audit --prod` fait partie de la revue régulière avant une évolution majeure. Lors de la préparation de ce kit, l'audit ne signalait aucune vulnérabilité critique ou élevée, tout en conservant des alertes modérées et faibles transitives à surveiller. Ces alertes ne doivent pas être ignorées : mettez à jour les dépendances directes inutilisées ou vulnérables, puis relancez `pnpm verify` avant toute mise en production.
+Le contrôle `pnpm audit --prod` fait partie de la revue régulière avant une évolution majeure. Au 21 décembre 2026, l'audit ne signale aucune vulnérabilité critique ou élevée ; 13 alertes modérées et 2 faibles transitives restent à surveiller (voir [`ETAT_CORRECTION_DEPENDANCES_2026-12-21.md`](./ETAT_CORRECTION_DEPENDANCES_2026-12-21.md)). Les versions corrigées de plusieurs dépendances transitives sont forcées par `overrides` dans `pnpm-workspace.yaml` : à relire à chaque mise à jour majeure d'Express, de `streamdown` ou de `mermaid`. Ces alertes ne doivent pas être ignorées : mettez à jour les dépendances directes inutilisées ou vulnérables, puis relancez `pnpm verify` avant toute mise en production.
 
 Le site livré est statique et ne possède ni API privée, ni compte utilisateur, ni secret. Toute future fonctionnalité serveur doit déclencher une revue de dépendances et une validation de sécurité distincte.

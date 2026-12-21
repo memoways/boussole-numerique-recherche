@@ -4,6 +4,7 @@ Ce journal consolide les modifications **effectivement livrées** dans le dépô
 
 ## [Unreleased]
 
+- Correction des vulnérabilités de dépendances (21 décembre 2026) : `pnpm audit --prod` passe de 1 critique, 6 élevées, 33 modérées et 9 faibles à 0 critique, 0 élevée, 13 modérées et 2 faibles. Mises à jour de `nodemailer` (^10.0.6) et `zod` (^4.6.6), et `overrides` ajoutés ou relevés dans `pnpm-workspace.yaml` : `proxy-addr` 2.0.8, `body-parser` 2.4.0, `router>path-to-regexp` 8.4.0, `dompurify` 3.5.0, `zod` 4.6.6. `pnpm verify` et le test d’avis démo passent. Détail : [`docs/ETAT_CORRECTION_DEPENDANCES_2026-12-21.md`](docs/ETAT_CORRECTION_DEPENDANCES_2026-12-21.md).
 - Retrait des scripts Apps Script internes MemoWays `tools/gmail-notion-sync/` et `tools/mesh-depuis-gmail/`, migrés vers le dépôt privé `memoways/memoways-automations`. Ce dépôt conserve `tools/boussole-confirmation-inscription/`. `pnpm test:gmail` ne lance plus que son test. Détail : [`docs/ETAT_RETRAIT_SCRIPTS_GMAIL_MEMOWAYS_2026-12-16.md`](docs/ETAT_RETRAIT_SCRIPTS_GMAIL_MEMOWAYS_2026-12-16.md).
 
 - Mail de confirmation des ateliers : boutons « Google Agenda » (lien prérempli) et « Apple / Outlook » (fichier `.ics`, nouvelle route publique `GET /api/ateliers/:id/calendrier.ics`). Mail en HTML avec version texte ; modèle Notion inchangé. API déployée et vérifiée ; script mis à jour ; essai réel réussi le 10 décembre 2026 (deux boutons vérifiés par Ulrich, fiche d’essai annulée).
